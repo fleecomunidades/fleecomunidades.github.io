@@ -44,6 +44,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-
 @keyframes bub{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-140px);opacity:0}}
 .pop{transform-box:fill-box;transform-origin:left bottom;animation:pop 5s ease-in-out infinite}
 @keyframes pop{0%,55%,100%{transform:scale(1)}62%{transform:scale(1.15)}70%{transform:scale(1)}}
+.chase{animation:chase 11s linear infinite}
+@keyframes chase{from{transform:translateX(0)}to{transform:translateX(-1600px)}}
+.rb{animation:rb .18s ease-in-out infinite alternate}
+@keyframes rb{to{transform:translateY(-3px)}}
+.lg{transform-box:fill-box;transform-origin:50% 0;animation:leg .36s ease-in-out infinite alternate}.lg2{animation-direction:alternate-reverse}
+@keyframes leg{from{transform:rotate(32deg)}to{transform:rotate(-32deg)}}
+.swing{transform-box:fill-box;transform-origin:70% 100%;animation:swing .7s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(25deg)}to{transform:rotate(-35deg)}}
+.eyes{animation:pulse 1s ease-in-out infinite}
 .dust{animation:dust 10s linear infinite;opacity:0}.d2{animation-delay:-2s}.d3{animation-delay:-4s}.d4{animation-delay:-6s}.d5{animation-delay:-8s}
 @keyframes dust{0%{transform:translate(0,0);opacity:0}20%{opacity:.6}100%{transform:translate(40px,-200px);opacity:0}}
 .intro{position:relative;margin-top:-70px;z-index:2}
@@ -115,6 +124,26 @@ main{padding-block:22px 48px}
 .natal .ico{background:rgb(255 255 255 / .1);border-color:rgb(232 196 106 / .5);color:#fff}
 .natal .ico:hover{border-color:#ffd97a;color:#ffd97a}
 .natal .top{align-items:flex-end}
+.tag.anjo{position:relative;overflow:hidden;padding:0;border:1.5px solid #f2b8cb;background:radial-gradient(circle,rgb(232 120 160 / .14) 1.2px,transparent 1.8px) 0 0/16px 16px,linear-gradient(180deg,#ffffff,#fff2f6);color:#2a1a22;box-shadow:0 16px 34px -20px rgb(232 120 160 / .9)}
+.tag.anjo:hover{border-color:#e687a8}
+.anjo .cover{position:relative;height:170px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#2a1a24,#000 70%)}
+.anjo .cover img{width:100%;height:100%;object-fit:contain;display:block}
+.anjo .cover svg{width:100%;height:100%;display:block}
+.anjo .cover::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(to top,#ffffff,transparent)}
+.anjo .ribbon{position:absolute;top:12px;left:12px;z-index:1;background:#fff;color:#c95b80;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;border:1.5px solid #f2b8cb}
+.anjo .body{display:flex;flex-direction:column;gap:14px;padding:0 18px 18px;margin-top:-30px;position:relative;z-index:1}
+.anjo .av{background:#fff!important;border:2px solid #f2b8cb;color:#c95b80;overflow:visible;font-family:"Playfair Display",Georgia,serif;font-style:italic}
+.anjo .av img{width:100%;height:100%;object-fit:cover;border-radius:12px;background:#000}
+.anjo .av svg{border-color:#fff}
+.anjo .gname{color:#2a1a22;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:20px}
+.anjo .meta{color:#8a6876}
+.anjo .cat{background:#fde4ec;color:#c95b80}
+.anjo .desc{color:#6b4f5c}
+.anjo .row{border-top:1px dashed #f2b8cb}
+.anjo .join{background:#111;color:#fff}
+.anjo .join:hover{filter:none;background:#c95b80}
+.anjo .ico{background:#fff;border-color:#f2b8cb;color:#c95b80}
+.anjo .top{align-items:flex-end}
 .msg{padding:44px 20px;text-align:center;color:var(--soft);border:1px dashed var(--line);border-radius:20px;grid-column:1/-1}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-weight:700;font-size:14px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
@@ -243,6 +272,32 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
       </g>
     </g>
 
+    <!-- chase: runners fleeing the beast -->
+    <g transform="translate(1260 290) scale(1.3)"><g class="chase"><g transform="translate(0 0)"><ellipse cx="0" cy="1" rx="12" ry="3" fill="#000" opacity=".35"/><g class="rb" style="animation-delay:0s">
+<rect class="lg" x="-6" y="-15" width="5" height="15" rx="2" fill="#2e3a6b"/><rect class="lg lg2" x="1" y="-15" width="5" height="15" rx="2" fill="#2e3a6b"/>
+<rect class="lg lg2" x="7" y="-31" width="5" height="14" rx="2" fill="#f3c9a8"/>
+<rect x="-8" y="-32" width="16" height="18" rx="3" fill="#5fb8e0"/><rect x="-8" y="-32" width="16" height="4" rx="2" fill="#fff" opacity=".2"/>
+<rect class="lg" x="-12" y="-31" width="5" height="14" rx="2" fill="#f3c9a8"/>
+<rect x="-7" y="-46" width="14" height="14" rx="3" fill="#f3c9a8"/><rect x="-8" y="-48" width="16" height="6" rx="2" fill="#3a2418"/><rect x="2" y="-46" width="6" height="9" rx="2" fill="#3a2418"/>
+<circle cx="-3.5" cy="-39" r="1.3" fill="#1b1120"/><ellipse cx="-3" cy="-35" rx="1.6" ry="1.2" fill="#1b1120"/></g></g><g transform="translate(48 0)"><ellipse cx="0" cy="1" rx="12" ry="3" fill="#000" opacity=".35"/><g class="rb" style="animation-delay:-0.13s">
+<rect class="lg" x="-6" y="-15" width="5" height="15" rx="2" fill="#3d2c40"/><rect class="lg lg2" x="1" y="-15" width="5" height="15" rx="2" fill="#3d2c40"/>
+<rect class="lg lg2" x="7" y="-31" width="5" height="14" rx="2" fill="#e9b48f"/>
+<rect x="-8" y="-32" width="16" height="18" rx="3" fill="#f08cad"/><rect x="-8" y="-32" width="16" height="4" rx="2" fill="#fff" opacity=".2"/>
+<rect class="lg" x="-12" y="-31" width="5" height="14" rx="2" fill="#e9b48f"/>
+<rect x="-7" y="-46" width="14" height="14" rx="3" fill="#e9b48f"/><rect x="-8" y="-48" width="16" height="6" rx="2" fill="#111"/><rect x="2" y="-46" width="6" height="9" rx="2" fill="#111"/>
+<circle cx="-3.5" cy="-39" r="1.3" fill="#1b1120"/><ellipse cx="-3" cy="-35" rx="1.6" ry="1.2" fill="#1b1120"/></g></g><g transform="translate(96 0)"><ellipse cx="0" cy="1" rx="12" ry="3" fill="#000" opacity=".35"/><g class="rb" style="animation-delay:-0.07s">
+<rect class="lg" x="-6" y="-15" width="5" height="15" rx="2" fill="#4a3650"/><rect class="lg lg2" x="1" y="-15" width="5" height="15" rx="2" fill="#4a3650"/>
+<rect class="lg lg2" x="7" y="-31" width="5" height="14" rx="2" fill="#f6d2b5"/>
+<rect x="-8" y="-32" width="16" height="18" rx="3" fill="#8fd06a"/><rect x="-8" y="-32" width="16" height="4" rx="2" fill="#fff" opacity=".2"/>
+<rect class="lg" x="-12" y="-31" width="5" height="14" rx="2" fill="#f6d2b5"/>
+<rect x="-7" y="-46" width="14" height="14" rx="3" fill="#f6d2b5"/><rect x="-8" y="-48" width="16" height="6" rx="2" fill="#d9a441"/><rect x="2" y="-46" width="6" height="9" rx="2" fill="#d9a441"/>
+<circle cx="-3.5" cy="-39" r="1.3" fill="#1b1120"/><ellipse cx="-3" cy="-35" rx="1.6" ry="1.2" fill="#1b1120"/></g></g><g transform="translate(220 0)"><ellipse cx="0" cy="1" rx="22" ry="4" fill="#000" opacity=".4"/><g class="rb" style="animation-delay:-.1s">
+<rect class="lg" x="-9" y="-24" width="8" height="24" rx="3" fill="#120910"/><rect class="lg lg2" x="1" y="-24" width="8" height="24" rx="3" fill="#120910"/>
+<path d="M-16 -62h32l6 42h-44z" fill="#1e0f18"/><path d="M-16 -62h32l2 10h-36z" fill="#2e1a26"/>
+<rect x="-12" y="-82" width="24" height="22" rx="6" fill="#1e0f18"/><path d="M-14 -80q14-14 28 0v6h-28z" fill="#120910"/>
+<rect x="-9" y="-72" width="6" height="3" rx="1.5" fill="#ff3b5c" class="eyes"/><rect x="3" y="-72" width="6" height="3" rx="1.5" fill="#ff3b5c" class="eyes"/>
+<g class="swing"><rect x="-22" y="-60" width="7" height="22" rx="3" fill="#1e0f18"/><rect x="-21" y="-96" width="5" height="40" rx="2.5" fill="#8a5d46"/><rect x="-34" y="-108" width="30" height="16" rx="5" fill="url(#gRose)"/><path d="M-19 -106l5 6-5 6-5-6z" fill="url(#gGem)"/></g>
+</g><ellipse cx="0" cy="-71" rx="16" ry="6" fill="#ff3b5c" opacity=".25" filter="url(#fBlur)"/></g></g></g>
     <!-- dust -->
     <g fill="#fff"><circle class="dust" cx="250" cy="290" r="1.6"/><circle class="dust d2" cx="520" cy="300" r="1.2"/><circle class="dust d3" cx="700" cy="280" r="1.8"/><circle class="dust d4" cx="960" cy="295" r="1.3"/><circle class="dust d5" cx="430" cy="260" r="1"/><circle class="dust d2" cx="1120" cy="290" r="1.5"/><circle class="dust d4" cx="80" cy="270" r="1.2"/></g>
     <rect width="1200" height="380" fill="url(#gVig)"/>
@@ -296,6 +351,7 @@ function visible(){
 function when(ts){if(!ts)return'';const d=new Date(ts+'T12:00:00');return isNaN(d)?'':'Adicionado em '+d.toLocaleDateString('pt-BR');}
 const WA='<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>';
 const CP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
+const ANJO='<svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff"><path d="M40 30l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M270 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M230 120l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/><path d="M80 110l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></g><g fill="#fff" opacity=".95"><path d="M150 82c-20-30-62-34-76-18 12 2 22 8 28 14-12-2-24 0-32 8 14 0 28 4 38 10-8 2-14 6-18 12 22-4 46-6 60-26z"/><path d="M170 82c20-30 62-34 76-18-12 2-22 8-28 14 12-2 24 0 32 8-14 0-28 4-38 10 8 2 14 6 18 12-22-4-46-6-60-26z"/></g><g><path d="M160 84c-14-18-42-24-46-10s24 22 46 10z" fill="#f6b3c8"/><path d="M160 84c14-18 42-24 46-10s-24 22-46 10z" fill="#f6b3c8"/><path d="M160 84c-6 12-14 28-24 40M160 84c6 12 14 28 24 40" stroke="#f6b3c8" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="160" cy="84" r="8" fill="#e687a8"/></g></svg>';
 function card(g){
   const initial=esc((g.name||'?').trim().charAt(0).toUpperCase());
   const link=okLink(g.link)?g.link:'#';
@@ -305,8 +361,9 @@ function card(g){
   const img=/^[\w-]+\.(webp|jpe?g|png)$/i.test(g.img||'')?g.img:'';
   const natal=g.theme==='natal';
   const av=img?`<img src="${esc(img)}" alt="">`:initial;
-  const head=natal&&img?`<div class="cover"><span class="ribbon">Edição de Natal</span><img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy"></div><div class="body">`:'';
-  return `<article class="tag${natal&&img?' natal':''}">${head}<div class="top"><div class="av" style="background:${img?'none':hue(g.name)}">${av}${WA}</div><div><h3 class="gname">${esc(g.name)}</h3><div class="meta"><span class="cat">${esc(g.cat)}</span>${date?`<span>Desde ${esc(date)}</span>`:''}</div></div></div><p class="desc">${esc(g.desc||'Grupo da comunidade de Flee the Facility.')}</p><div class="row"><a class="join" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${WA}Entrar no grupo</a><button class="ico" type="button" data-copy="${esc(link)}" aria-label="Copiar link de ${esc(g.name)}" title="Copiar link">${CP}</button>${del}</div>${head?'</div>':''}</article>`;
+  const anjo=g.theme==='anjo';
+  const head=anjo?`<div class="cover"><span class="ribbon">🤍 Loja oficial</span>${img?`<img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy">`:ANJO}</div><div class="body">`:natal&&img?`<div class="cover"><span class="ribbon">Edição de Natal</span><img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy"></div><div class="body">`:'';
+  return `<article class="tag${anjo?' anjo':natal&&img?' natal':''}">${head}<div class="top"><div class="av" style="background:${img?'none':hue(g.name)}">${av}${WA}</div><div><h3 class="gname">${esc(g.name)}</h3><div class="meta"><span class="cat">${esc(g.cat)}</span>${date?`<span>Desde ${esc(date)}</span>`:''}</div></div></div><p class="desc">${esc(g.desc||'Grupo da comunidade de Flee the Facility.')}</p><div class="row"><a class="join" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${WA}Entrar no grupo</a><button class="ico" type="button" data-copy="${esc(link)}" aria-label="Copiar link de ${esc(g.name)}" title="Copiar link">${CP}</button>${del}</div>${head?'</div>':''}</article>`;
 }
 function render(){
   $('t-all').textContent=groups.length;
