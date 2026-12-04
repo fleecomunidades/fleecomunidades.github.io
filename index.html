@@ -50,6 +50,20 @@ body{margin:0;background:radial-gradient(circle at 1px 1px,rgb(255 255 255 / .5)
 @keyframes swing{from{transform:rotate(25deg)}to{transform:rotate(-35deg)}}
 .wing{transform-box:fill-box;transform-origin:0% 60%;animation:wing .3s ease-in-out infinite alternate}
 @keyframes wing{from{transform:rotate(8deg)}to{transform:rotate(-14deg)}}
+.skate{display:none}.skating .skate{display:inline}.skating .alysh{display:none}
+.skating .skride{transform-box:fill-box;transform-origin:72% 100%;animation:sktrick 2.8s ease-in-out infinite}
+@keyframes sktrick{0%,26%{transform:translateY(-4px)}32%{transform:translateY(-1.5px)}40%{transform:translateY(-24px) rotate(-6deg)}48%{transform:translateY(-27px) rotate(0)}56%{transform:translateY(-4px)}59%{transform:translateY(-2px)}63%{transform:translateY(-4px)}69%,84%{transform:translateY(-4px) rotate(9deg)}90%,100%{transform:translateY(-4px)}}
+.skating .skride .lg{animation:none}
+.skating .skride .af{animation:abf 1.4s ease-in-out infinite alternate}.skating .skride .ab{animation:abb 1.4s ease-in-out infinite alternate}
+@keyframes abf{from{transform:rotate(48deg)}to{transform:rotate(68deg)}}@keyframes abb{from{transform:rotate(-58deg)}to{transform:rotate(-40deg)}}
+.board{transform-box:fill-box;transform-origin:center;animation:skflip 2.8s linear infinite}
+@keyframes skflip{0%,39%{transform:none}43%{transform:scaleY(-1) rotate(-8deg)}47%{transform:scaleY(1) rotate(-4deg)}51%{transform:scaleY(-1)}55%,100%{transform:none}}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin .3s linear infinite reverse}
+.skshadow{transform-box:fill-box;transform-origin:center;animation:sksh 2.8s ease-in-out infinite}
+@keyframes sksh{0%,30%,58%,100%{transform:scale(1);opacity:.35}46%{transform:scale(.45);opacity:.15}}
+.skspark{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:skspark 2.8s ease-out infinite}
+@keyframes skspark{0%,54%{opacity:0;transform:scale(.4)}57%{opacity:1;transform:scale(1)}66%,100%{opacity:0;transform:scale(1.3)}}
+.skspd path{stroke-dasharray:6 30;animation:spd .4s linear infinite}
 .cats{display:none}.cats-on .cats{display:inline}.cats-on>.rb text{transform:translateY(-10px)}
 .hrt{transform-box:fill-box;transform-origin:center;animation:hrt 1.8s ease-in-out infinite}
 @keyframes hrt{0%{transform:translateY(2px) scale(.5);opacity:0}30%{opacity:1}60%{transform:translateY(-3px) scale(1.1);opacity:1}100%{transform:translateY(-7px) scale(.7);opacity:0}}.kbob{animation:rb .14s ease-in-out infinite alternate}
@@ -519,15 +533,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-bet
 <path d="M-1.9 -57.9q.6-.6 1.2 0M.7 -57.9q.6-.6 1.2 0" stroke="#1b1120" stroke-width=".5" fill="none" stroke-linecap="round"/>
 <path d="M-.3 -56.6l.3.3.3-.3" stroke="#e687a8" stroke-width=".4" fill="none"/><circle cx="-2" cy="-56.4" r=".6" fill="#f6a3bf" opacity=".7"/><circle cx="2" cy="-56.4" r=".6" fill="#f6a3bf" opacity=".7"/>
 <path d="M-3.4 -57h-1.4M-3.3 -56.3l-1.3.3M3.4 -57h1.4M3.3 -56.3l1.3.3" stroke="#c9773a" stroke-width=".22"/>
-</g></g></g></g><g transform="translate(144 0)"><ellipse cx="0" cy="1" rx="12" ry="3" fill="#000" opacity=".35"/><g class="rb" style="animation-delay:-.04s">
+</g></g></g></g><g class="aly" transform="translate(144 0)"><ellipse class="alysh" cx="0" cy="1" rx="12" ry="3" fill="#000" opacity=".35"/><g class="skate"><ellipse class="skshadow" cx="0" cy="1" rx="15" ry="2.4" fill="#000" opacity=".35"/><g class="skspd" stroke="#e9e4ff" stroke-width=".7" stroke-linecap="round" fill="none"><path d="M16 -30h14"/><path d="M18 -20h18" style="animation-delay:-.15s"/><path d="M15 -9h12" style="animation-delay:-.3s"/></g><g fill="#c9c3d6"><circle class="smk" cx="13" cy="-1" r="1.8"/><circle class="smk" cx="16" cy="-2" r="1.3" style="animation-delay:-.45s"/></g><g class="skspark"><g fill="#ffd36b"><path d="M-16 -2l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z"/><path d="M15 -3l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></g><path d="M-10 -1l-5-4M10 -1l5-4M0 -2v-5" stroke="#fff" stroke-width=".7" stroke-linecap="round"/></g></g><g class="skride"><g class="rb" style="animation-delay:-.04s">
 <path d="M-9 -42c-1 5 0 9 1 12l2.5-1-.5-9zM9 -42c1 5 0 9-1 12l-2.5-1 .5-9z" fill="#6e6456" stroke="#2e2924" stroke-width=".5"/>
-<g class="lg lg2"><rect x="7" y="-31" width="5" height="6" rx="1.5" fill="#f2f2f0" stroke="#c9c9c4" stroke-width=".4"/><rect x="7" y="-26" width="5" height="9" rx="2" fill="#e4cba2"/><path d="M8 -24l2.5 2M10.5 -24.5l-1.5 3" stroke="#6a5a48" stroke-width=".4" fill="none"/><circle cx="8.5" cy="-18.5" r=".45" fill="#555"/><circle cx="10.5" cy="-18.5" r=".45" fill="#555"/></g>
+<g class="lg lg2 aarm ab"><rect x="7" y="-31" width="5" height="6" rx="1.5" fill="#f2f2f0" stroke="#c9c9c4" stroke-width=".4"/><rect x="7" y="-26" width="5" height="9" rx="2" fill="#e4cba2"/><path d="M8 -24l2.5 2M10.5 -24.5l-1.5 3" stroke="#6a5a48" stroke-width=".4" fill="none"/><circle cx="8.5" cy="-18.5" r=".45" fill="#555"/><circle cx="10.5" cy="-18.5" r=".45" fill="#555"/></g>
 <g class="lg"><rect x="-6" y="-16" width="5" height="13" rx="1.5" fill="#26262b"/><path d="M-5.5 -13l3 1.5M-5 -9l3.5-1M-4.5 -6.5l2.5 1" stroke="#9a9aa0" stroke-width=".5" fill="none"/><rect x="-7" y="-4" width="7" height="4" rx="2" fill="#0d0d10"/></g>
 <g class="lg lg2"><rect x="1" y="-16" width="5" height="13" rx="1.5" fill="#26262b"/><path d="M1.5 -12.5l3 1M2 -9l3-1.5M1.5 -6l3 .5" stroke="#9a9aa0" stroke-width=".5" fill="none"/><rect x="0" y="-4" width="7" height="4" rx="2" fill="#0d0d10"/></g>
 <rect x="-8" y="-32" width="16" height="17" rx="3" fill="#f2f2f0" stroke="#c9c9c4" stroke-width=".5"/>
 <rect x="-4" y="-30" width="10" height="12" rx="1" fill="#d6d6d4"/><path d="M-2.8 -18c.5-3 .3-6.5.3-8.6 0-2.6 1.5-3.9 3.6-3.9s3.6 1.3 3.6 3.9c0 2.1-.2 5.6.3 8.6z" fill="#2b2b30"/><rect x=".5" y="-23" width="1.2" height="2" fill="#dcdcda"/><path d="M-1.6 -18q2.7-3.2 5.4 0z" fill="#b5b5b8"/><ellipse cx="1.1" cy="-25" rx="1.8" ry="2.3" fill="#ececea"/><path d="M-.9 -26.4c.6-1.6 2.6-2.2 4-1.2-1-.1-2.4.2-4 1.2z" fill="#2b2b30"/><path d="M-.1 -25.2q.45.35.9 0M1.4 -25.2q.45.35.9 0" stroke="#555" stroke-width=".28" fill="none"/><path d="M.55 -23.5h1.1" stroke="#8a6060" stroke-width=".42" stroke-linecap="round"/><rect x="-8" y="-17.5" width="16" height="2.6" fill="#d9d4c8"/><g fill="#222"><circle cx="-6" cy="-16.2" r=".55"/><circle cx="-3" cy="-16.6" r=".5"/><circle cx="3" cy="-16.5" r=".5"/><circle cx="6" cy="-16" r=".55"/></g><rect x="-1.5" y="-17.6" width="3" height="2.8" rx="1" fill="none" stroke="#c9c9cf" stroke-width=".5"/>
 <path d="M-6 -33c-1 5 1 9 4 12q4 4 8 2M6 -33c0 3-1 5-2 7" stroke="#fff" stroke-width=".5" fill="none" opacity=".95"/>
-<g class="lg"><rect x="-12" y="-31" width="5" height="6" rx="1.5" fill="#f2f2f0" stroke="#c9c9c4" stroke-width=".4"/><rect x="-12" y="-26" width="5" height="9" rx="2" fill="#e4cba2"/><rect x="-12.3" y="-22.5" width="5.6" height="2.6" rx=".8" fill="#141416"/><g fill="#ddd"><circle cx="-11" cy="-21.2" r=".4"/><circle cx="-9.5" cy="-21.2" r=".4"/><circle cx="-8" cy="-21.2" r=".4"/></g>
+<g class="lg aarm af"><rect x="-12" y="-31" width="5" height="6" rx="1.5" fill="#f2f2f0" stroke="#c9c9c4" stroke-width=".4"/><rect x="-12" y="-26" width="5" height="9" rx="2" fill="#e4cba2"/><rect x="-12.3" y="-22.5" width="5.6" height="2.6" rx=".8" fill="#141416"/><g fill="#ddd"><circle cx="-11" cy="-21.2" r=".4"/><circle cx="-9.5" cy="-21.2" r=".4"/><circle cx="-8" cy="-21.2" r=".4"/></g>
 <path d="M-12 -17q-1.5-4 1-5M-8 -17q1.5-4-1-5" stroke="#111" stroke-width=".8" fill="none"/><path d="M-14 -17h9q1.5 4 .5 8h-10q-1-4 .5-8z" fill="#1a1a1e" stroke="#000" stroke-width=".5"/><g fill="#9a9aa2"><circle cx="-12.5" cy="-14.5" r=".45"/><circle cx="-10" cy="-13" r=".45"/><circle cx="-7.5" cy="-14.5" r=".45"/><circle cx="-11" cy="-10.8" r=".45"/><circle cx="-8.5" cy="-10.8" r=".45"/></g></g>
 <rect x="-7" y="-46" width="14" height="14" rx="4" fill="#ecd3ac"/>
 <path d="M-8.8 -47.2h17.6c.5 5 .6 10 .3 15.2l-2.6-.9-.3-7.2-.6-.4.1 3.2-1.3-5.9-1 .9-.8-1.6-1 1.2-.9-1.4-1.1 1.1-1.1-1.4-4.6 1v7.8l-2.6.9c-.4-5.2-.3-10.2.2-15.2z" fill="#7a6f60" stroke="#2e2924" stroke-width=".5" stroke-linejoin="round"/>
@@ -537,7 +551,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-bet
 <rect x="-1.8" y="-35.4" width="4.6" height="1.8" rx=".6" fill="#fff" stroke="#3a2a20" stroke-width=".4"/><path d="M-1.6 -34.5h4.2M-.3 -35.3v1.6M1.2 -35.3v1.6" stroke="#3a2a20" stroke-width=".3"/>
 <path d="M-10 -46.5c0-5 4-8.5 10-8.5s10 3.5 10 8z" fill="#1c1c20" stroke="#000" stroke-width=".6"/><g fill="#5a5a62"><circle cx="-5" cy="-50" r=".8"/><circle cx="-1" cy="-52.5" r=".7"/><circle cx="3" cy="-50.5" r=".8"/><circle cx="6.5" cy="-49" r=".6"/><circle cx="-2" cy="-48.5" r=".6"/></g><g fill="#c9c9cf"><circle cx="-7.5" cy="-48" r=".4"/><circle cx="7.5" cy="-48" r=".4"/><circle cx="0" cy="-54.2" r=".4"/></g>
 <path d="M-12 -47q6-2.5 12-.8l-.5 1.6q-6-1.2-11.5.8z" fill="#141416" stroke="#000" stroke-width=".5"/><path d="M-11 -46.6q5-1.6 10-.6" stroke="#6a6a72" stroke-width=".4" fill="none"/>
-<text x="0" y="-59" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="10" fill="#fff" stroke="#26262b" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Allyson</text></g></g><g transform="translate(220 0)"><ellipse cx="0" cy="1" rx="22" ry="4" fill="#000" opacity=".4"/><g class="rb" style="animation-delay:-.1s">
+<text x="0" y="-59" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="10" fill="#fff" stroke="#26262b" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Allyson</text></g><g class="skate"><g class="board">
+<path d="M-12 0h24q2.6 0 3.6-2.2l.8.4q-1 3.4-4.4 3.4h-24q-3.4 0-4.4-3.4l.8-.4q1 2.2 3.6 2.2z" fill="#1c1c20" stroke="#000" stroke-width=".4"/>
+<path d="M-9 .6h18" stroke="#ff6b9a" stroke-width=".6"/><path d="M-2 .3l1.2.6-1.2.6M2 .3l-1.2.6 1.2.6" stroke="#fff" stroke-width=".35" fill="none"/>
+<rect x="-10" y="1.4" width="4.4" height="1.1" rx=".4" fill="#9a9aa4"/><rect x="5.6" y="1.4" width="4.4" height="1.1" rx=".4" fill="#9a9aa4"/>
+<g transform="translate(-7.8 2.7)"><g class="wheel"><circle r="1.5" fill="#f2f2f0" stroke="#8a8a92" stroke-width=".35"/><path d="M-1 0h2M0 -1v2" stroke="#8a8a92" stroke-width=".35"/></g></g>
+<g transform="translate(7.8 2.7)"><g class="wheel"><circle r="1.5" fill="#f2f2f0" stroke="#8a8a92" stroke-width=".35"/><path d="M-1 0h2M0 -1v2" stroke="#8a8a92" stroke-width=".35"/></g></g>
+</g></g></g></g><g transform="translate(220 0)"><ellipse cx="0" cy="1" rx="22" ry="4" fill="#000" opacity=".4"/><g class="rb" style="animation-delay:-.1s">
 <rect class="lg" x="-9" y="-24" width="8" height="24" rx="3" fill="#120910"/><rect class="lg lg2" x="1" y="-24" width="8" height="24" rx="3" fill="#120910"/>
 <path d="M-16 -62h32l6 42h-44z" fill="#1e0f18"/><path d="M-16 -62h32l2 10h-36z" fill="#2e1a26"/>
 <rect x="-12" y="-82" width="24" height="22" rx="6" fill="#1e0f18"/><path d="M-14 -80q14-14 28 0v6h-28z" fill="#120910"/>
@@ -784,7 +804,7 @@ render();
   const heroRO=new ResizeObserver(run);heroRO.observe(svg);
   /* cada volta passam 3 bonecos, em rodízio; nas vezes pares a lucky vem no unicórnio e a isa vira ninja */
   const lk=g.querySelector('.lk'),runners=[...g.children].filter(el=>el.querySelector('text'));
-  const rafa=g.querySelector('.rafa'),isa=g.querySelector('.isa'),seenCount=new Map();
+  const aly=g.querySelector('.aly'),rafa=g.querySelector('.rafa'),isa=g.querySelector('.isa'),seenCount=new Map();
   let seen=null,lastIt=-1,lap=0;
   const lineup=()=>{
     const n=runners.length,show=[0,1,2].map(k=>runners[(lap*3+k)%n]);
@@ -794,6 +814,7 @@ render();
     if(lk)lk.classList.toggle('riding',even(lk));
     if(isa)isa.classList.toggle('ninja-on',even(isa));
     if(rafa)rafa.classList.toggle('cats-on',even(rafa));
+    if(aly)aly.classList.toggle('skating',even(aly));
   };
   lineup();
   setInterval(()=>{
