@@ -394,8 +394,43 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-bet
 .amart .rays{transform-box:fill-box;transform-origin:center;animation:spin360 30s linear infinite}
 .amhero .rays{transform-box:fill-box;transform-origin:center;animation:spin360 20s linear infinite}
 @media(max-width:560px){.games button{padding:0 12px;font-size:13px}}
+
+.gsep{width:1px;margin:6px 2px;background:var(--line)}
+.games .themebtn{width:38px;padding:0;font-size:17px}
+.games .themebtn:hover{transform:rotate(-15deg)}
+:root[data-theme=light]:not([data-game=am]){color-scheme:light;--bg:#f6eef9;--bg2:#ece2f4;--card:#fff;--glass:rgb(255 255 255 / .8);--tint:#f6eef9;--ink:#2a1838;--soft:#66557a;--rose:#d9567f;--lav:#7c5cd6;--gold:#b07d12;--line:rgb(120 80 150 / .22);--glow:rgb(217 86 127 / .3)}
+:root[data-theme=light]:not([data-game=am]) body{background:radial-gradient(circle at 1px 1px,rgb(160 110 190 / .25) 1px,transparent 1.5px) 0 0/40px 40px,linear-gradient(var(--bg),var(--bg2));background-attachment:fixed}
+:root[data-theme=light]:not([data-game=am]) .altar{background:linear-gradient(160deg,#ffffff,#f6eefb);border-color:var(--line);box-shadow:0 30px 60px -36px rgb(90 50 120 / .45)}
+:root[data-theme=light]:not([data-game=am]) h1{color:#3a1f4e;text-shadow:none}
+:root[data-theme=light]:not([data-game=am]) .stat{background:#fff}
+:root[data-theme=light]:not([data-game=am]) .tools{background:rgb(246 238 249 / .88)}
+:root[data-theme=light]:not([data-game=am]) .tools input,:root[data-theme=light]:not([data-game=am]) .chip{background:#fff}
+:root[data-theme=light]:not([data-game=am]) .chip[aria-pressed=true]{background:linear-gradient(135deg,#f59bbb,#a98bf0);color:#1a0f22}
+:root[data-theme=light]:not([data-game=am]) .grid{--card:#fff;--line:#ead9e4;--tint:#fbf3f7;--ink:#2a1838;--soft:#66557a;--rose:#d9567f}
+:root[data-theme=light]:not([data-game=am]) .steps li{background:#fff}
+:root[data-theme=light]:not([data-game=am]) .steps .num{background:#fff7e0;box-shadow:none}
+:root[data-theme=light]:not([data-game=am]) footer{background:#fff;border-top-color:var(--line)}
+:root[data-theme=dark][data-game=am]{color-scheme:dark;--bg:#231a3d;--bg2:#15233d;--card:#33264f;--glass:rgb(51 38 79 / .85);--tint:#3d2f5c;--ink:#f6ecff;--soft:#c8b8e6;--rose:#ff7fb0;--line:rgb(255 143 184 / .3);--glow:rgb(255 111 168 / .4)}
+:root[data-theme=dark][data-game=am] .hero{background:#1b2347}
+:root[data-theme=dark][data-game=am] .amhero svg{filter:brightness(.55) saturate(1.15) hue-rotate(-12deg)}
+:root[data-theme=dark][data-game=am] .altar{background:linear-gradient(160deg,#3a2a5e,#262046);border-color:#7a4f9a;box-shadow:0 30px 60px -30px rgb(0 0 0 / .7)}
+:root[data-theme=dark][data-game=am] h1{color:#ff8fc0;text-shadow:0 3px 0 #1a1030}
+:root[data-theme=dark][data-game=am] .stat{background:#2a2048;border-color:#5a4280}
+:root[data-theme=dark][data-game=am] .stat b{color:#ffb534}
+:root[data-theme=dark][data-game=am] .tools{background:rgb(30 22 55 / .85);border-bottom-color:#4e3b78;--soft:#c8b8e6}
+:root[data-theme=dark][data-game=am] .tools input{background:#2a2048;border-color:#5a4280;color:#f6ecff}
+:root[data-theme=dark][data-game=am] .chip{background:#2a2048;border-color:#5a4280;color:#f0e6ff}
+:root[data-theme=dark][data-game=am] .chip[aria-pressed=true]{background:linear-gradient(135deg,#ff6fa8,#ff9a2e);color:#fff}
+:root[data-theme=dark][data-game=am] .grid{--card:#33264f;--line:#4e3b78;--tint:#3d2f5c;--ink:#f6ecff;--soft:#c8b8e6;--rose:#ff7fb0}
+:root[data-theme=dark][data-game=am] .msg{background:#33264f;border-color:#7a4f9a;color:#c8b8e6}
+:root[data-theme=dark][data-game=am] .steps li{background:#33264f;border-color:#4e3b78}
+:root[data-theme=dark][data-game=am] .steps .num{background:#3d2f5c}
+:root[data-theme=dark][data-game=am] footer{background:rgb(20 14 40 / .8);border-top-color:#4e3b78}
+:root[data-theme=dark][data-game=am] #petName{stroke:#1a1030}
+:root[data-theme=dark][data-game=am] .amart .rays{opacity:.28}
+:root[data-theme=dark][data-game=am] .amart svg>circle{opacity:.1}
 </style></head><body>
-<nav class="games" aria-label="Escolha o jogo"><button type="button" data-game="ftf" aria-pressed="true">🔨 Flee the Facility</button><button type="button" data-game="am" aria-pressed="false">🐾 Adopt Me</button></nav>
+<nav class="games" aria-label="Escolha o jogo"><button type="button" data-game="ftf" aria-pressed="true">🔨 Flee the Facility</button><button type="button" data-game="am" aria-pressed="false">🐾 Adopt Me</button><span class="gsep" aria-hidden="true"></span><button type="button" id="themeBtn" class="themebtn" aria-label="Mudar para tema claro" title="Mudar para tema claro">☀️</button></nav>
 <div class="hero ftf-only" aria-hidden="true">
   <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid slice">
     <defs>
@@ -890,6 +925,13 @@ const cats=g=>[].concat(g.cat||[]);
 const CATSBY={ftf:['Vendas','Fornecedor','Trocas','Comunidade','Eventos'],am:['Trocas','Vendas','Comunidade','Eventos']};
 const gameOf=g=>g.jogo==='adoptme'?'am':'ftf';
 let game=location.hash==='#adoptme'?'am':'ftf';
+let theme=null;try{theme=localStorage.getItem('fc-theme')}catch(e){}
+function applyTheme(){
+  const eff=theme||(game==='am'?'light':'dark'),b=document.getElementById('themeBtn'),t=eff==='dark'?'Mudar para tema claro':'Mudar para tema escuro';
+  document.documentElement.dataset.theme=eff;b.textContent=eff==='dark'?'☀️':'🌙';b.setAttribute('aria-label',t);b.title=t;
+  document.querySelector('meta[name=theme-color]').setAttribute('content',game==='am'?(eff==='dark'?'#231a3d':'#7ccaff'):(eff==='dark'?'#110a1b':'#f6eef9'));
+}
+document.getElementById('themeBtn').addEventListener('click',()=>{theme=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('fc-theme',theme)}catch(e){}applyTheme();});
 const COLORS=['#c95b80','#8d74d6','#1f9d55','#e08a3c','#3b8fd1'];
 let groups=[],db=null,canEdit=false,filter='Todos',query='',loaded=false;
 const $=id=>document.getElementById(id);
@@ -905,7 +947,7 @@ function setGame(gm,first){
   document.querySelector('meta[name=theme-color]').setAttribute('content',gm==='am'?'#7ccaff':'#110a1b');
   document.title=gm==='am'?'fleecomunidades · Adopt Me':'fleecomunidades';
   $('note').textContent=gm==='am'?'Comunidade de grupos de Adopt Me.':'Comunidade de grupos de Flee the Facility.';
-  $('q').value='';query='';buildChips();
+  $('q').value='';query='';buildChips();applyTheme();
   if(!first){render();scrollTo({top:0});}
 }
 document.querySelector('.games').addEventListener('click',e=>{const b=e.target.closest('button[data-game]');if(b&&b.dataset.game!==game)setGame(b.dataset.game);});
