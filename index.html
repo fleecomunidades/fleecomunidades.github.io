@@ -50,6 +50,8 @@ body{margin:0;background:radial-gradient(circle at 1px 1px,rgb(255 255 255 / .5)
 @keyframes swing{from{transform:rotate(25deg)}to{transform:rotate(-35deg)}}
 .wing{transform-box:fill-box;transform-origin:0% 60%;animation:wing .3s ease-in-out infinite alternate}
 @keyframes wing{from{transform:rotate(8deg)}to{transform:rotate(-14deg)}}
+.cats{display:none}.cats-on .cats{display:inline}.kbob{animation:rb .14s ease-in-out infinite alternate}
+.ktail{transform-box:fill-box;transform-origin:0% 100%;animation:tail .3s ease-in-out infinite alternate}
 .ninja{display:none}.ninja-on .ninja{display:inline}.ninja-on>.rb{display:none}
 .nband{transform-box:fill-box;transform-origin:0% 30%;animation:tail .22s ease-in-out infinite alternate}
 .nrb{animation-duration:.11s}
@@ -464,7 +466,34 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-bet
 <path d="M-12.5 -40.5l1.2-3.8 1.8 3.4z" fill="#fff" stroke="#d9cfe6" stroke-width=".6"/>
 <path d="M-17.5 -41l-2.4-7.5 4.4 6.8z" fill="#f5d27a" stroke="#c99a2e" stroke-width=".5"/><path d="M-18.4 -44.4l1.6-.5M-19.1 -46.4l1.2-.4" stroke="#c99a2e" stroke-width=".4"/>
 <path d="M-10.6 -41c2 .2 3.2 1.8 2.8 3.8 1.2.8 1.5 2.4.9 3.8-.9-.8-1.9-1.1-2.9-.9.7-1.4.5-2.9-.4-4z" fill="#f6b3c8" stroke="#e687a8" stroke-width=".45"/><path d="M-17.6 -40.4c-.4-1.8 1.4-3 3-2.3.9-1.3 2.9-1 3.3.6-1.1-.1-2 .4-2.5 1.1-.7-.6-1.7-.7-2.5-.2-.5-.2-.9 0-1.3.8z" fill="#c9a8f0" stroke="#a987d8" stroke-width=".45"/><path d="M-12.5 -40.5l1.2-3.8 1.8 3.4z" fill="#fff" stroke="#d9cfe6" stroke-width=".6"/>
-</g></g></g><g transform="translate(96 0)"><ellipse cx="0" cy="1" rx="12" ry="3" fill="#000" opacity=".35"/><g class="rb" style="animation-delay:-.07s">
+</g></g></g><g class="rafa" transform="translate(96 0)"><ellipse cx="0" cy="1" rx="12" ry="3" fill="#000" opacity=".35"/><g class="cats"><g transform="translate(17 0)"><ellipse cx="0" cy=".6" rx="5" ry="1.2" fill="#000" opacity=".3"/><g class="kbob" style="animation-delay:0s">
+<path class="ktail" d="M3.6 -4.6c2-.6 2.8-2.6 2.2-4.8" stroke="#f4a65b" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<rect class="lg lg2" x="1.6" y="-3.4" width="1.4" height="3.4" rx=".7" fill="#c9773a"/><rect class="lg" x="-2.4" y="-3.4" width="1.4" height="3.4" rx=".7" fill="#c9773a"/>
+<ellipse cx="0" cy="-4.4" rx="4.4" ry="2.6" fill="#f4a65b"/><path d="M-1 -6.8v1.6M1 -6.9v1.8M2.6 -6.5v1.4" stroke="#c9773a" stroke-width=".7"/><ellipse cx="-.4" cy="-3.4" rx="2.4" ry="1.2" fill="#ffe2c4"/>
+<rect class="lg" x="2.2" y="-3.4" width="1.4" height="3.4" rx=".7" fill="#f4a65b"/><rect class="lg lg2" x="-3.2" y="-3.4" width="1.4" height="3.4" rx=".7" fill="#f4a65b"/>
+<path d="M-6.6 -9.6l.8-2.6 1.8 1.8zM-3.6 -10.4l1.4-2.2 1 2.4z" fill="#f4a65b"/><path d="M-6.1 -10.2l.4-1.2.9.9zM-3 -10.6l.7-1 .5 1.1z" fill="#f6a3bf"/>
+<circle cx="-4.2" cy="-7.4" r="2.9" fill="#f4a65b"/>
+<circle cx="-5.6" cy="-7.8" r=".55" fill="#1b1120"/><circle cx="-3.2" cy="-7.8" r=".55" fill="#1b1120"/><circle cx="-5.45" cy="-8" r=".18" fill="#fff"/><circle cx="-3.05" cy="-8" r=".18" fill="#fff"/>
+<path d="M-4.7 -6.6l.3.3.3-.3" stroke="#e687a8" stroke-width=".4" fill="none"/><path d="M-7.6 -6.9h1.4M-7.5 -6.2l1.3-.3M-1.4 -6.9h-1M-1.5 -6.2l-1-.3" stroke="#c9773a" stroke-width=".22"/>
+</g></g><g transform="translate(27 0)"><ellipse cx="0" cy=".6" rx="5" ry="1.2" fill="#000" opacity=".3"/><g class="kbob" style="animation-delay:-0.07s">
+<path class="ktail" d="M3.6 -4.6c2-.6 2.8-2.6 2.2-4.8" stroke="#9aa0ad" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<rect class="lg lg2" x="1.6" y="-3.4" width="1.4" height="3.4" rx=".7" fill="#6a707c"/><rect class="lg" x="-2.4" y="-3.4" width="1.4" height="3.4" rx=".7" fill="#6a707c"/>
+<ellipse cx="0" cy="-4.4" rx="4.4" ry="2.6" fill="#9aa0ad"/><path d="M-.5 -6.8v1.5M1.5 -6.8v1.6" stroke="#6a707c" stroke-width=".7"/><ellipse cx="-.4" cy="-3.4" rx="2.4" ry="1.2" fill="#e6e8ee"/>
+<rect class="lg" x="2.2" y="-3.4" width="1.4" height="3.4" rx=".7" fill="#9aa0ad"/><rect class="lg lg2" x="-3.2" y="-3.4" width="1.4" height="3.4" rx=".7" fill="#9aa0ad"/>
+<path d="M-6.6 -9.6l.8-2.6 1.8 1.8zM-3.6 -10.4l1.4-2.2 1 2.4z" fill="#9aa0ad"/><path d="M-6.1 -10.2l.4-1.2.9.9zM-3 -10.6l.7-1 .5 1.1z" fill="#f6a3bf"/>
+<circle cx="-4.2" cy="-7.4" r="2.9" fill="#9aa0ad"/>
+<circle cx="-5.6" cy="-7.8" r=".55" fill="#1b1120"/><circle cx="-3.2" cy="-7.8" r=".55" fill="#1b1120"/><circle cx="-5.45" cy="-8" r=".18" fill="#fff"/><circle cx="-3.05" cy="-8" r=".18" fill="#fff"/>
+<path d="M-4.7 -6.6l.3.3.3-.3" stroke="#e687a8" stroke-width=".4" fill="none"/><path d="M-7.6 -6.9h1.4M-7.5 -6.2l1.3-.3M-1.4 -6.9h-1M-1.5 -6.2l-1-.3" stroke="#6a707c" stroke-width=".22"/>
+</g></g><g transform="translate(36 0)"><ellipse cx="0" cy=".6" rx="5" ry="1.2" fill="#000" opacity=".3"/><g class="kbob" style="animation-delay:-0.04s">
+<path class="ktail" d="M3.6 -4.6c2-.6 2.8-2.6 2.2-4.8" stroke="#2a2630" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<rect class="lg lg2" x="1.6" y="-3.4" width="1.4" height="3.4" rx=".7" fill="#141218"/><rect class="lg" x="-2.4" y="-3.4" width="1.4" height="3.4" rx=".7" fill="#141218"/>
+<ellipse cx="0" cy="-4.4" rx="4.4" ry="2.6" fill="#2a2630"/><ellipse cx="-.4" cy="-3.4" rx="2.4" ry="1.2" fill="#f4f4f4"/>
+<rect class="lg" x="2.2" y="-3.4" width="1.4" height="3.4" rx=".7" fill="#2a2630"/><rect class="lg lg2" x="-3.2" y="-3.4" width="1.4" height="3.4" rx=".7" fill="#2a2630"/>
+<path d="M-6.6 -9.6l.8-2.6 1.8 1.8zM-3.6 -10.4l1.4-2.2 1 2.4z" fill="#2a2630"/><path d="M-6.1 -10.2l.4-1.2.9.9zM-3 -10.6l.7-1 .5 1.1z" fill="#f6a3bf"/>
+<circle cx="-4.2" cy="-7.4" r="2.9" fill="#2a2630"/>
+<circle cx="-5.6" cy="-7.8" r=".55" fill="#1b1120"/><circle cx="-3.2" cy="-7.8" r=".55" fill="#1b1120"/><circle cx="-5.45" cy="-8" r=".18" fill="#fff"/><circle cx="-3.05" cy="-8" r=".18" fill="#fff"/>
+<path d="M-4.7 -6.6l.3.3.3-.3" stroke="#e687a8" stroke-width=".4" fill="none"/><path d="M-7.6 -6.9h1.4M-7.5 -6.2l1.3-.3M-1.4 -6.9h-1M-1.5 -6.2l-1-.3" stroke="#141218" stroke-width=".22"/>
+</g></g><g fill="#f6a3bf"><path class="tw" d="M22 -16c-1-1.6-3.2-.6-2.2 1l2.2 2 2.2-2c1-1.6-1.2-2.6-2.2-1z"/><path class="tw t3" d="M33 -19c-.8-1.2-2.6-.5-1.8.8l1.8 1.6 1.8-1.6c.8-1.3-1-2-1.8-.8z"/></g></g><g class="rb" style="animation-delay:-.07s">
 <path class="hairtail" d="M5 -44c5 2 6 10 5 22l-3 1c0-9 0-15-3-19z" fill="#141018"/>
 <g class="lg"><rect x="-6" y="-16" width="5" height="9" rx="2" fill="#f1cfa6"/><rect x="-7" y="-8" width="7" height="8" rx="2" fill="#6b4a33"/><rect x="-7" y="-8" width="7" height="2" rx="1" fill="#a98466"/></g>
 <g class="lg lg2"><rect x="1" y="-16" width="5" height="9" rx="2" fill="#f1cfa6"/><rect x="0" y="-8" width="7" height="8" rx="2" fill="#6b4a33"/><rect x="0" y="-8" width="7" height="2" rx="1" fill="#a98466"/></g>
@@ -744,7 +773,7 @@ render();
   const heroRO=new ResizeObserver(run);heroRO.observe(svg);
   /* cada volta passam 3 bonecos, em rodízio; nas vezes pares a lucky vem no unicórnio e a isa vira ninja */
   const lk=g.querySelector('.lk'),runners=[...g.children].filter(el=>el.querySelector('text'));
-  const isa=g.querySelector('.isa'),seenCount=new Map();
+  const rafa=g.querySelector('.rafa'),isa=g.querySelector('.isa'),seenCount=new Map();
   let seen=null,lastIt=-1,lap=0;
   const lineup=()=>{
     const n=runners.length,show=[0,1,2].map(k=>runners[(lap*3+k)%n]);
@@ -753,6 +782,7 @@ render();
     const even=r=>show.includes(r)&&seenCount.get(r)%2===0;
     if(lk)lk.classList.toggle('riding',even(lk));
     if(isa)isa.classList.toggle('ninja-on',even(isa));
+    if(rafa)rafa.classList.toggle('cats-on',even(rafa));
   };
   lineup();
   setInterval(()=>{
