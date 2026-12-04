@@ -50,6 +50,8 @@ body{margin:0;background:radial-gradient(circle at 1px 1px,rgb(255 255 255 / .5)
 @keyframes swing{from{transform:rotate(25deg)}to{transform:rotate(-35deg)}}
 .wing{transform-box:fill-box;transform-origin:0% 60%;animation:wing .3s ease-in-out infinite alternate}
 @keyframes wing{from{transform:rotate(8deg)}to{transform:rotate(-14deg)}}
+.hairtail{transform-box:fill-box;transform-origin:20% 0;animation:tail .36s ease-in-out infinite alternate}
+@keyframes tail{from{transform:rotate(-6deg)}to{transform:rotate(10deg)}}
 .eyes{animation:pulse 1s ease-in-out infinite}
 .tw{transform-box:fill-box;transform-origin:center;animation:tw 2.4s ease-in-out infinite}.t2{animation-delay:-.6s}.t3{animation-delay:-1.2s}.t4{animation-delay:-1.8s}
 @keyframes tw{0%,100%{transform:scale(.4);opacity:.3}50%{transform:scale(1);opacity:1}}
@@ -339,13 +341,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-bet
 <path d="M5.5 -49l.8 1.6 1.7.3-1.2 1.2.3 1.7-1.6-.8-1.5.8.3-1.7-1.3-1.2 1.8-.3z" fill="#fff"/>
 <circle cx="-3.5" cy="-38" r="1.3" fill="#1b1120"/><path d="M-5 -35q1.5 1 3 0" stroke="#c46a7d" stroke-width=".9" fill="none" stroke-linecap="round"/>
 <circle cx="-5.5" cy="-36" r="1.3" fill="#f6a3bf" opacity=".6"/>
-<text x="0" y="-55" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="10" fill="#fff" stroke="#c95b80" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">lucky</text></g></g><g transform="translate(96 0)"><ellipse cx="0" cy="1" rx="12" ry="3" fill="#000" opacity=".35"/><g class="rb" style="animation-delay:-0.07s">
-<rect class="lg" x="-6" y="-15" width="5" height="15" rx="2" fill="#4a3650"/><rect class="lg lg2" x="1" y="-15" width="5" height="15" rx="2" fill="#4a3650"/>
-<rect class="lg lg2" x="7" y="-31" width="5" height="14" rx="2" fill="#f6d2b5"/>
-<rect x="-8" y="-32" width="16" height="18" rx="3" fill="#8fd06a"/><rect x="-8" y="-32" width="16" height="4" rx="2" fill="#fff" opacity=".2"/>
-<rect class="lg" x="-12" y="-31" width="5" height="14" rx="2" fill="#f6d2b5"/>
-<rect x="-7" y="-46" width="14" height="14" rx="3" fill="#f6d2b5"/><rect x="-8" y="-48" width="16" height="6" rx="2" fill="#d9a441"/><rect x="2" y="-46" width="6" height="9" rx="2" fill="#d9a441"/>
-<circle cx="-3.5" cy="-39" r="1.3" fill="#1b1120"/><ellipse cx="-3" cy="-35" rx="1.6" ry="1.2" fill="#1b1120"/></g></g><g transform="translate(220 0)"><ellipse cx="0" cy="1" rx="22" ry="4" fill="#000" opacity=".4"/><g class="rb" style="animation-delay:-.1s">
+<text x="0" y="-55" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="10" fill="#fff" stroke="#c95b80" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">lucky</text></g></g><g transform="translate(96 0)"><ellipse cx="0" cy="1" rx="12" ry="3" fill="#000" opacity=".35"/><g class="rb" style="animation-delay:-.07s">
+<path class="hairtail" d="M5 -44c5 2 6 10 5 22l-3 1c0-9 0-15-3-19z" fill="#141018"/>
+<g class="lg"><rect x="-6" y="-16" width="5" height="9" rx="2" fill="#f1cfa6"/><rect x="-7" y="-8" width="7" height="8" rx="2" fill="#6b4a33"/><rect x="-7" y="-8" width="7" height="2" rx="1" fill="#a98466"/></g>
+<g class="lg lg2"><rect x="1" y="-16" width="5" height="9" rx="2" fill="#f1cfa6"/><rect x="0" y="-8" width="7" height="8" rx="2" fill="#6b4a33"/><rect x="0" y="-8" width="7" height="2" rx="1" fill="#a98466"/></g>
+<g class="lg lg2"><rect x="7" y="-31" width="5" height="6" rx="2" fill="#1a1a1a"/><rect x="7" y="-26" width="5" height="9" rx="2" fill="#f1cfa6"/></g>
+<rect x="-8" y="-32" width="16" height="17" rx="3" fill="#f7f7f7"/><rect x="-8" y="-17" width="16" height="2" fill="#e8e8e8"/>
+<g transform="translate(0 -24)"><ellipse cx="0" cy="0" rx="3.6" ry="4.6" fill="#1a1a1a"/><ellipse cx="0" cy="1" rx="2.2" ry="3" fill="#fff"/><circle cx="-1" cy="-2" r=".6" fill="#fff"/><circle cx="1" cy="-2" r=".6" fill="#fff"/><path d="M-.6 -1h1.2l-.6 .9z" fill="#e8b23a"/><ellipse cx="-1.6" cy="4.6" rx="1.2" ry=".6" fill="#e8b23a"/><ellipse cx="1.6" cy="4.6" rx="1.2" ry=".6" fill="#e8b23a"/></g>
+<g class="lg"><rect x="-12" y="-31" width="5" height="6" rx="2" fill="#1a1a1a"/><rect x="-12" y="-26" width="5" height="9" rx="2" fill="#f1cfa6"/></g>
+<rect x="-7" y="-46" width="14" height="14" rx="4" fill="#f1cfa6"/>
+<path d="M-9 -38c-1-10 4-13 9-13s10 3 9 13v8h-3v-12c-3 1-9 1-12-3-1 2-1 4-1 6v9h-2z" fill="#141018"/>
+<rect x="-7.5" y="-41" width="6" height="4.5" rx="1.5" fill="none" stroke="#111" stroke-width="1.2"/><rect x="0" y="-41" width="6" height="4.5" rx="1.5" fill="none" stroke="#111" stroke-width="1.2"/><path d="M-1.5 -39.5h1.5" stroke="#111" stroke-width="1"/>
+<circle cx="-4.5" cy="-38.8" r="1.4" fill="#141018"/><circle cx="-4.1" cy="-39.3" r=".45" fill="#fff"/>
+<ellipse cx="-2.5" cy="-34.3" rx=".8" ry="1" fill="#3a2020"/>
+<circle cx="-6" cy="-35.4" r="1.2" fill="#f2a0a0" opacity=".6"/>
+<text x="0" y="-55" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="10" fill="#fff" stroke="#3a2a4a" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Rafa</text></g></g><g transform="translate(220 0)"><ellipse cx="0" cy="1" rx="22" ry="4" fill="#000" opacity=".4"/><g class="rb" style="animation-delay:-.1s">
 <rect class="lg" x="-9" y="-24" width="8" height="24" rx="3" fill="#120910"/><rect class="lg lg2" x="1" y="-24" width="8" height="24" rx="3" fill="#120910"/>
 <path d="M-16 -62h32l6 42h-44z" fill="#1e0f18"/><path d="M-16 -62h32l2 10h-36z" fill="#2e1a26"/>
 <rect x="-12" y="-82" width="24" height="22" rx="6" fill="#1e0f18"/><path d="M-14 -80q14-14 28 0v6h-28z" fill="#120910"/>
