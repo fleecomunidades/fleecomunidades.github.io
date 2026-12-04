@@ -15,7 +15,8 @@
     "desc": "Marretas, sets e novidades da Lucky Store. Quantidades divulgadas aqui!",
     "at": "2026-12-04",
     "theme": "anjo",
-    "img": "lucky.webp"
+    "img": "lucky.webp",
+    "owner": "lucky"
   },
   {
     "name": "Celestial Store x Lucky Store",
