@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>fleecomunidades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE community noticeboard, coquette: soft, friendly, a little sweet
+   IDEA a ribboned corkboard of invitation tags, one per WhatsApp group
+   PICTURE drawn hero: hammer, gem and chat bubbles floating over a blush band
+   COLOUR blush ground, plum ink, rose working colour, lavender accent, WhatsApp green for "Entrar"
+   TYPE Playfair Display italic + Nunito
+   LAYOUT hero band, title card overlapping its foot, add form, sticky search, tag grid; phone 1-2 columns */
+:root{color-scheme:light dark;--bg:light-dark(#fff6f8,#1b1216);--card:light-dark(#ffffff,#271a20);--tint:light-dark(#fdeaf0,#33212a);--ink:light-dark(#3a2430,#f8e8ee);--soft:light-dark(#8a6876,#c4a3b0);--rose:light-dark(#c95b80,#f08cad);--lav:light-dark(#a58fdc,#c3b2f2);--wa:light-dark(#1f9d55,#3ccf7c);--line:light-dark(#f1d5df,#3d2a33);--hero:light-dark(#f7d3df,#3a2230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1240px;margin:0 auto}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.hero{position:relative;height:clamp(220px,36vw,380px);overflow:hidden;background:radial-gradient(circle,color-mix(in srgb,var(--rose) 22%,transparent) 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(160deg,var(--hero),var(--bg))}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.float{animation:bob 5s ease-in-out infinite}.f2{animation-delay:-2.5s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.intro{position:relative;margin-top:-70px;z-index:2}
+.title{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;box-shadow:0 10px 30px -18px color-mix(in srgb,var(--rose) 60%,transparent)}
+.name-row{display:flex;align-items:center;gap:14px}
+.bow{width:54px;height:36px;flex:none}
+.brand{margin:0;color:var(--soft);font-weight:700;font-size:14px}
+h1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:26px;line-height:1.1;margin:0 0 4px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stat{background:var(--tint);border-radius:999px;padding:8px 18px;display:flex;align-items:baseline;gap:8px}
+.stat b{font-family:"Playfair Display",Georgia,serif;font-size:26px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--soft);font-weight:700}
+.btn{height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--rose);background:var(--rose);color:#fff;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.06)}.btn:focus-visible,.chip:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.add{margin-top:18px}
+.add form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.add p.sub{margin:0;color:var(--soft);font-size:14px;grid-column:1/-1}
+.add .head{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+label.full{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:44px;width:100%}
+textarea{resize:vertical;min-height:70px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
+.formrow{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ferr{color:var(--rose);font-weight:700;font-size:14px}
+.tools{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding-block:14px;margin-top:18px;border-bottom:1px solid var(--line)}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools input{flex:1 1 240px;border-radius:999px;background:var(--card);padding:0 18px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.chip:hover{border-color:var(--rose)}
+.chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.count{font-size:14px;color:var(--soft);white-space:nowrap;margin-left:auto}
+main{padding-block:22px 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:16px}
+.tag{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px 16px;display:flex;flex-direction:column;gap:8px;position:relative;transition:transform .15s,box-shadow .15s}
+.tag:hover{transform:translateY(-2px);box-shadow:0 12px 24px -16px color-mix(in srgb,var(--rose) 70%,transparent)}
+.tag::before{content:"";position:absolute;top:9px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--bg);border:1.5px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px}
+.av{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600;color:#fff}
+.gname{font-size:17px;font-weight:800;margin:0;line-height:1.2;overflow-wrap:anywhere}
+.cat{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;color:var(--rose);background:color-mix(in srgb,var(--rose) 12%,transparent);display:inline-block;margin-top:3px}
+.desc{font-size:14px;color:var(--soft);margin:0;line-height:1.4;overflow-wrap:anywhere}
+.row{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line)}
+.join{flex:1;height:44px;border-radius:999px;background:var(--wa);color:#fff;font-weight:800;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}
+.join:hover{filter:brightness(1.07)}
+.ico{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--tint);color:var(--ink);cursor:pointer;display:grid;place-items:center;font:inherit;font-weight:800}
+.ico:hover{border-color:var(--rose);color:var(--rose)}
+.when{font-size:12px;color:var(--soft)}
+.msg{padding:44px 20px;text-align:center;color:var(--soft);border:1px dashed var(--line);border-radius:20px;grid-column:1/-1}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-weight:700;font-size:14px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+footer{border-top:1px solid var(--line);padding-block:22px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media(max-width:600px){.intro{margin-top:-40px}.title,.add form{padding:18px}.add form{grid-template-columns:minmax(0,1fr)}.stat{padding:6px 14px}.stat b{font-size:22px}.count{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.float{animation:none}.tag{transition:none}.tag:hover{transform:none}}
+</style></head><body>
+<div class="hero" aria-hidden="true">
+  <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6a3bf"/><stop offset="1" stop-color="#c95b80"/></linearGradient>
+      <linearGradient id="gWa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fe09a"/><stop offset="1" stop-color="#1f9d55"/></linearGradient>
+      <linearGradient id="gGem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3d9ff"/><stop offset="1" stop-color="#8d74d6"/></linearGradient>
+      <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9876b"/><stop offset="1" stop-color="#8a5d46"/></linearGradient>
+      <path id="star" d="M0-10L3-3 10 0 3 3 0 10-3 3-10 0-3-3Z"/>
+    </defs>
+    <g fill="#fff" opacity=".85"><use href="#star" x="140" y="70"/><use href="#star" x="420" y="50" transform="scale(1)"/><use href="#star" x="1040" y="80"/><use href="#star" x="880" y="40"/><use href="#star" x="260" y="210"/><use href="#star" x="1130" y="230"/></g>
+    <g class="float">
+      <ellipse cx="600" cy="330" rx="150" ry="14" fill="#000" opacity=".08"/>
+      <g transform="rotate(-24 600 200)">
+        <rect x="585" y="150" width="30" height="190" rx="12" fill="url(#gWood)"/>
+        <rect x="588" y="155" width="6" height="175" rx="3" fill="#fff" opacity=".25"/>
+        <rect x="500" y="90" width="200" height="86" rx="22" fill="url(#gRose)"/>
+        <rect x="510" y="96" width="180" height="14" rx="7" fill="#fff" opacity=".35"/>
+        <rect x="490" y="104" width="22" height="58" rx="8" fill="#a8466a"/><rect x="688" y="104" width="22" height="58" rx="8" fill="#a8466a"/>
+        <path d="M600 110l20 23-20 23-20-23z" fill="url(#gGem)" stroke="#fff" stroke-width="2"/>
+      </g>
+    </g>
+    <g class="float f2">
+      <ellipse cx="270" cy="330" rx="90" ry="10" fill="#000" opacity=".07"/>
+      <path d="M190 110h170a32 32 0 0 1 32 32v62a32 32 0 0 1-32 32h-96l-40 34 8-34h-42a32 32 0 0 1-32-32v-62a32 32 0 0 1 32-32z" fill="url(#gWa)"/>
+      <rect x="200" y="118" width="150" height="12" rx="6" fill="#fff" opacity=".3"/>
+      <circle cx="232" cy="174" r="11" fill="#fff"/><circle cx="275" cy="174" r="11" fill="#fff"/><circle cx="318" cy="174" r="11" fill="#fff"/>
+    </g>
+    <g class="float">
+      <ellipse cx="950" cy="330" rx="100" ry="10" fill="#000" opacity=".07"/>
+      <path d="M860 140h190a30 30 0 0 1 30 30v56a30 30 0 0 1-30 30h-36l8 32-38-32h-124a30 30 0 0 1-30-30v-56a30 30 0 0 1 30-30z" fill="#fff"/>
+      <path d="M955 178c-8-14-30-10-30 6 0 16 30 30 30 30s30-14 30-30c0-16-22-20-30-6z" fill="url(#gRose)"/>
+      <circle cx="880" cy="198" r="8" fill="var(--lav)"/><circle cx="1030" cy="198" r="8" fill="var(--lav)"/>
+    </g>
+  </svg>
+</div>
+
+<section class="intro pad">
+  <div class="wrap title">
+    <div class="name-row">
+      <svg class="bow" viewBox="0 0 54 36" aria-hidden="true"><path d="M27 18C20 6 6 2 4 9s6 15 23 9Z" fill="var(--rose)"/><path d="M27 18C34 6 48 2 50 9s-6 15-23 9Z" fill="var(--rose)"/><path d="M27 18c-4 6-8 12-12 16M27 18c4 6 8 12 12 16" stroke="var(--rose)" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="27" cy="18" r="5" fill="var(--lav)"/></svg>
+      <div><p class="brand">fleecomunidades 🤍✦</p><h1>Grupos de WhatsApp</h1></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="t-all">0</b><span>grupos</span></div>
+      
+    </div>
+  </div>
+</section>
+
+
+<div class="tools pad">
+  <div class="wrap">
+    <input id="q" type="search" placeholder="Buscar grupo" autocomplete="off" aria-label="Buscar grupo">
+    <div class="chips" id="chips" role="group" aria-label="Categoria"></div>
+    <span class="count" id="count"></span>
+  </div>
+</div>
+
+<main class="pad"><div class="wrap"><div class="grid" id="grid"><div class="msg">Carregando grupos…</div></div></div></main>
+
+<footer class="pad"><div class="wrap"><span id="note">Comunidade de grupos de Flee the Facility.</span><span>Entre com respeito 🤍</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const CATS=['Vendas','Trocas','Comunidade','Eventos'];
+const COLORS=['#c95b80','#8d74d6','#1f9d55','#e08a3c','#3b8fd1'];
+let groups=[],db=null,canEdit=false,filter='Todos',query='',loaded=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okLink=u=>/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]{10,}/.test(String(u||''));
+const tm=(()=>{let t;return m=>{const el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(t);t=setTimeout(()=>el.classList.remove('on'),2200);};})();
+
+$('f-cat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+$('chips').innerHTML=['Todos',...CATS].map(c=>`<button class="chip" type="button" data-f="${c}" aria-pressed="${c==='Todos'}">${c}</button>`).join('');
+
+function hue(s){let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0;return COLORS[h%COLORS.length];}
+function visible(){
+  const t=query.trim().toLowerCase();
+  return groups.filter(g=>(filter==='Todos'||g.cat===filter)&&(!t||(g.name+' '+(g.desc||'')+' '+g.cat).toLowerCase().includes(t)));
+}
+function when(ts){if(!ts)return'';const d=new Date(ts+'T12:00:00');return isNaN(d)?'':'Adicionado em '+d.toLocaleDateString('pt-BR');}
+function card(g){
+  const initial=esc((g.name||'?').trim().charAt(0).toUpperCase());
+  const link=okLink(g.link)?g.link:'#';
+  const del=canEdit?`<button class="ico" type="button" data-del="${esc(g.id)}" aria-label="Remover ${esc(g.name)}" title="Remover">✕</button>`:'';
+  return `<article class="tag"><div class="top"><div class="av" style="background:${hue(g.name)}">${initial}</div><div><h3 class="gname">${esc(g.name)}</h3><span class="cat">${esc(g.cat)}</span></div></div>${g.desc?`<p class="desc">${esc(g.desc)}</p>`:''}<span class="when">${esc(when(g.at))}</span><div class="row"><a class="join" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Entrar no grupo</a><button class="ico" type="button" data-copy="${esc(link)}" aria-label="Copiar link de ${esc(g.name)}" title="Copiar link">⧉</button>${del}</div></article>`;
+}
+function render(){
+  $('t-all').textContent=groups.length;
+  if(!loaded)return;
+  const v=visible();
+  $('grid').innerHTML=v.length?v.map(card).join(''):`<div class="msg">${groups.length?'Nenhum grupo encontrado.':'Ainda não há grupos.'}</div>`;
+  $('count').textContent=v.length+' de '+groups.length;
+}
+$('q').addEventListener('input',e=>{query=e.target.value;render();});
+$('chips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;filter=b.dataset.f;
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));render();
+});
+$('grid').addEventListener('click',async e=>{
+  const c=e.target.closest('[data-copy]');
+  if(c){try{await navigator.clipboard.writeText(c.dataset.copy);tm('Link copiado!');}catch(_){tm('Não deu para copiar. Segure o botão Entrar para copiar.');}return;}
+  const d=e.target.closest('[data-del]');
+  if(d&&db){
+    if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='?';d.title='Clique de novo para remover';setTimeout(()=>{if(d.isConnected){d.dataset.sure='';d.textContent='✕';}},3000);return;}
+    try{await db.collection('groups').doc(d.dataset.del).delete();tm('Grupo removido.');}catch(_){tm('Não foi possível remover.');}
+  }
+});
+
+(async()=>{
+  try{
+    const r=await fetch('groups.json',{cache:'no-store'});
+    const data=await r.json();
+    groups=data.filter(g=>g&&g.name&&okLink(g.link)).map((g,i)=>({id:'g'+i,...g})).sort((a,b)=>(b.at||'').localeCompare(a.at||''));
+  }catch(_){$('note').textContent='Não foi possível carregar os grupos.';}
+  loaded=true;render();
+})();
+render();
+}
+</script>
+</body></html>
