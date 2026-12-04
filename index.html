@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
 <meta name="theme-color" content="#110a1b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Nunito:wght@400;600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE mystical night: dreamy, a little magical, still friendly
    IDEA a relic altar: the jeweled hammer levitates over a rune circle as the portal to every group
@@ -185,6 +185,30 @@ main{padding-block:26px 56px}
 .anjo .join:hover{filter:none;background:#c95b80}
 .anjo .ico{background:#fff;border-color:#f2b8cb;color:#c95b80}
 .anjo .top{align-items:flex-end}
+.tag.chrome{position:relative;overflow:hidden;padding:0;border:1.5px solid transparent;background:radial-gradient(circle,rgb(255 255 255 / .07) 1px,transparent 1.5px) 0 0/14px 14px,linear-gradient(180deg,#0b0b0d,#000) padding-box,linear-gradient(135deg,#f5f5f7,#8e8e96 30%,#ffffff 50%,#6d6d75 72%,#e9e9ee) border-box;color:#f2f2f4;box-shadow:0 16px 36px -18px rgb(255 255 255 / .25)}
+.tag.chrome:hover{box-shadow:0 18px 44px -14px rgb(255 255 255 / .4)}
+.chrome .cover{position:relative;height:200px;overflow:hidden;background:#000}
+.chrome .cover img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block;filter:contrast(1.05)}
+.chrome .cover::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(to top,#050506,transparent)}
+.chrome .ribbon{position:absolute;top:12px;left:12px;z-index:2;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;color:#111;background:linear-gradient(135deg,#ffffff,#b9b9c2 45%,#f4f4f7 60%,#8d8d96);box-shadow:0 4px 12px rgb(0 0 0 / .5)}
+.chrome .spk{position:absolute;z-index:2;width:14px;height:14px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 4px #fff);animation:spk 2.6s ease-in-out infinite}
+.chrome .k1{top:22%;right:14%}.chrome .k2{top:58%;left:10%;width:10px;height:10px;animation-delay:-.8s}.chrome .k3{top:40%;right:30%;width:8px;height:8px;animation-delay:-1.5s}.chrome .k4{top:12%;left:42%;width:9px;height:9px;animation-delay:-2s}
+@keyframes spk{0%,100%{transform:scale(.3) rotate(0);opacity:.2}50%{transform:scale(1) rotate(45deg);opacity:1}}
+.chrome .body{display:flex;flex-direction:column;gap:14px;padding:0 18px 18px;margin-top:-34px;position:relative;z-index:1}
+.chrome .top{align-items:flex-end}
+.chrome .av{background:#000!important;border:2px solid #d9d9de;overflow:visible;box-shadow:0 0 14px rgb(255 255 255 / .25)}
+.chrome .av img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.chrome .av svg{border-color:#000}
+.chrome .gname{font-family:"Pinyon Script",cursive;font-weight:400;font-size:32px;line-height:1.05;background:linear-gradient(180deg,#ffffff,#c9c9d1 45%,#ffffff 55%,#8f8f98);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px rgb(0 0 0 / .8))}
+.chrome .meta{color:#b5b5bd}
+.chrome .cat{background:rgb(255 255 255 / .1);color:#ececf0;border:1px solid rgb(255 255 255 / .25)}
+.chrome .desc{color:#c9c9cf}
+.chrome .row{border-top:1px solid rgb(255 255 255 / .15)}
+.chrome .join{color:#111;background:linear-gradient(180deg,#ffffff,#d4d4da 45%,#f3f3f6 55%,#9b9ba3);border:1px solid #fff;box-shadow:0 8px 20px -8px rgb(255 255 255 / .45),inset 0 -2px 0 rgb(0 0 0 / .15)}
+.chrome .join svg,.chrome .join svg path{fill:#111}
+.chrome .join:hover{filter:brightness(1.06);box-shadow:0 8px 26px -6px rgb(255 255 255 / .7)}
+.chrome .ico{background:rgb(255 255 255 / .06);border-color:rgb(255 255 255 / .3);color:#fff}
+.chrome .ico:hover{border-color:#fff;color:#fff}
 .msg{padding:44px 20px;text-align:center;color:var(--soft);border:1px dashed var(--line);border-radius:20px;grid-column:1/-1}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:linear-gradient(135deg,#ffb3cf,#c3a8ff);color:#1a0f22;padding:10px 20px;border-radius:999px;font-weight:700;font-size:14px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
@@ -206,7 +230,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-bet
 @media(max-width:600px){.fside{text-align:left}}
 @media(max-width:760px){.altar{grid-template-columns:minmax(0,1fr);padding:22px 20px}.relic{max-width:340px;margin-block:-6px -10px}}
 @media(max-width:600px){.intro{margin-top:-40px}.title,.add form{padding:18px}.add form{grid-template-columns:minmax(0,1fr)}.stat{padding:6px 14px}.stat b{font-size:22px}.count{margin-left:0}}
-@media(prefers-reduced-motion:reduce){.hero *,.relic *{animation:none!important}.tag{transition:none}}
+@media(prefers-reduced-motion:reduce){.hero *,.relic *,.spk{animation:none!important}.tag{transition:none}}
 </style></head><body>
 <div class="hero" aria-hidden="true">
   <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid slice">
@@ -550,8 +574,10 @@ function card(g){
   const natal=g.theme==='natal';
   const av=img?`<img src="${esc(img)}" alt="">`:initial;
   const anjo=g.theme==='anjo';
-  const head=anjo?`<div class="cover"><span class="ribbon">🤍 Loja oficial</span>${img?`<img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy">`:ANJO}</div><div class="body">`:natal&&img?`<div class="cover"><span class="ribbon">Edição de Natal</span><img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy"></div><div class="body">`:'';
-  return `<article class="tag${anjo?' anjo':natal&&img?' natal':''}">${head}<div class="top"><div class="av" style="background:${img?'none':hue(g.name)}">${av}${WA}</div><div><h3 class="gname">${esc(g.name)}</h3><div class="meta"><span class="cat">${esc(g.cat)}</span>${date?`<span>Desde ${esc(date)}</span>`:''}</div></div></div><p class="desc">${esc(g.desc||'Grupo da comunidade de Flee the Facility.')}</p><div class="row"><a class="join" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${WA}Entrar no grupo</a><button class="ico" type="button" data-copy="${esc(link)}" aria-label="Copiar link de ${esc(g.name)}" title="Copiar link">${CP}</button>${del}</div>${head?'</div>':''}</article>`;
+  const chrome=g.theme==='chrome'&&img;
+  const SPK='<span class="spk k1"></span><span class="spk k2"></span><span class="spk k3"></span><span class="spk k4"></span>';
+  const head=chrome?`<div class="cover"><span class="ribbon">✦ Novo</span>${SPK}<img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy"></div><div class="body">`:anjo?`<div class="cover"><span class="ribbon">🤍 Loja oficial</span>${img?`<img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy">`:ANJO}</div><div class="body">`:natal&&img?`<div class="cover"><span class="ribbon">Edição de Natal</span><img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy"></div><div class="body">`:'';
+  return `<article class="tag${chrome?' chrome':anjo?' anjo':natal&&img?' natal':''}">${head}<div class="top"><div class="av" style="background:${img?'none':hue(g.name)}">${av}${WA}</div><div><h3 class="gname">${esc(g.name)}</h3><div class="meta"><span class="cat">${esc(g.cat)}</span>${date?`<span>Desde ${esc(date)}</span>`:''}</div></div></div><p class="desc">${esc(g.desc||'Grupo da comunidade de Flee the Facility.')}</p><div class="row"><a class="join" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${WA}Entrar no grupo</a><button class="ico" type="button" data-copy="${esc(link)}" aria-label="Copiar link de ${esc(g.name)}" title="Copiar link">${CP}</button>${del}</div>${head?'</div>':''}</article>`;
 }
 function render(){
   $('t-all').textContent=groups.length;
