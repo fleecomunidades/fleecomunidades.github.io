@@ -2,8 +2,11 @@
   {
     "name": "Lilu Store",
     "link": "https://chat.whatsapp.com/FLUftNOMJpBDRblhv844Yc?s=cl&p=i&iam=2",
-    "cat": "Vendas",
-    "desc": "Loja Lilu com itens de Flee the Facility. Novidades e quantidades divulgadas no grupo.",
+    "cat": [
+      "Fornecedor",
+      "Comunidade"
+    ],
+    "desc": "Fornecimento e comunidade Lilu. Itens de Flee the Facility, novidades e conversas no grupo.",
     "at": "2026-12-04",
     "theme": "flor",
     "img": "lilu.webp"
