@@ -15,7 +15,8 @@
     "desc": "Leilões de itens do Flee the Facility. Lances e resultados acontecem no grupo.",
     "at": "2026-12-04",
     "img": "leiloes.webp",
-    "theme": "chrome"
+    "theme": "chrome",
+    "owner": "Allyson"
   },
   {
     "name": "Lana Forn",
@@ -24,7 +25,8 @@
     "desc": "Grupo oficial Lana Forn. Novidades e conversas da comunidade.",
     "at": "2026-12-04",
     "img": "lana.webp",
-    "theme": "chrome"
+    "theme": "chrome",
+    "owner": "Allyson"
   },
   {
     "name": "Lucky Store",
