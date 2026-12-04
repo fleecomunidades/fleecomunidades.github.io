@@ -48,7 +48,11 @@
   {
     "name": "Lucky Store",
     "link": "https://chat.whatsapp.com/Lropf4ZU92oFpeALog0wVi?s=cl&p=a&iam=2",
-    "cat": "Vendas",
+    "cat": [
+      "Vendas",
+      "Eventos",
+      "Comunidade"
+    ],
     "desc": "Marretas, sets e novidades da Lucky Store. Quantidades divulgadas aqui!",
     "at": "2026-12-04",
     "theme": "anjo",
