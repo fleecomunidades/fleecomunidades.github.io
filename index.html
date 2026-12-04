@@ -152,7 +152,6 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const okLink=u=>/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]{10,}/.test(String(u||''));
 const tm=(()=>{let t;return m=>{const el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(t);t=setTimeout(()=>el.classList.remove('on'),2200);};})();
 
-$('f-cat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
 $('chips').innerHTML=['Todos',...CATS].map(c=>`<button class="chip" type="button" data-f="${c}" aria-pressed="${c==='Todos'}">${c}</button>`).join('');
 
 function hue(s){let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0;return COLORS[h%COLORS.length];}
