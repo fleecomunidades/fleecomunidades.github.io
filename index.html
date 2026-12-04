@@ -76,7 +76,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rose);outline-of
 .chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
 .count{font-size:14px;color:var(--soft);white-space:nowrap;margin-left:auto}
 main{padding-block:22px 48px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:16px;align-items:start}
 .tag{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px;transition:border-color .15s,box-shadow .15s}
 .tag:hover{border-color:color-mix(in srgb,var(--rose) 45%,var(--line));box-shadow:0 14px 30px -20px color-mix(in srgb,var(--rose) 80%,transparent)}
 .top{display:flex;align-items:flex-start;gap:14px}
@@ -93,6 +93,24 @@ main{padding-block:22px 48px}
 .ico{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--tint);color:var(--ink);cursor:pointer;display:grid;place-items:center;font:inherit;font-weight:800}
 .ico svg{width:18px;height:18px}
 .ico:hover{border-color:var(--rose);color:var(--rose)}
+.tag.natal{position:relative;overflow:hidden;padding:0;border:1.5px solid #e8c46a;background:radial-gradient(circle,rgb(255 255 255 / .16) 1.2px,transparent 1.8px) 0 0/18px 18px,linear-gradient(170deg,#7a1424,#3a0811 70%);color:#fff7ef;box-shadow:0 16px 34px -18px rgb(200 30 60 / .8)}
+.tag.natal:hover{border-color:#ffd97a;box-shadow:0 18px 40px -16px rgb(232 196 106 / .7)}
+.natal .cover{position:relative;height:190px;overflow:hidden}
+.natal .cover img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+.natal .cover::after{content:"";position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(to top,#7a1424,transparent)}
+.natal .ribbon{position:absolute;top:12px;left:12px;z-index:1;background:#e8c46a;color:#3a0811;font-size:12px;font-weight:800;padding:4px 10px;border-radius:6px;box-shadow:0 4px 10px rgb(0 0 0 / .3)}
+.natal .body{display:flex;flex-direction:column;gap:14px;padding:0 18px 18px;margin-top:-34px;position:relative;z-index:1;flex:1}
+.natal .av{background:none;border:2px solid #e8c46a;overflow:visible}
+.natal .av img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.natal .av svg{border-color:#7a1424}
+.natal .gname{color:#fff;text-shadow:0 2px 8px rgb(0 0 0 / .5)}
+.natal .meta{color:#f3d6c8}
+.natal .cat{background:#e8c46a;color:#3a0811}
+.natal .desc{color:#fbe6dc}
+.natal .row{border-top-color:rgb(232 196 106 / .35)}
+.natal .ico{background:rgb(255 255 255 / .1);border-color:rgb(232 196 106 / .5);color:#fff}
+.natal .ico:hover{border-color:#ffd97a;color:#ffd97a}
+.natal .top{align-items:flex-end}
 .msg{padding:44px 20px;text-align:center;color:var(--soft);border:1px dashed var(--line);border-radius:20px;grid-column:1/-1}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-weight:700;font-size:14px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
@@ -280,7 +298,11 @@ function card(g){
   const d=g.at?new Date(String(g.at).length===10?g.at+'T12:00:00':g.at):null;
   const date=d&&!isNaN(d)?d.toLocaleDateString('pt-BR'):'';
   const del=canEdit?`<button class="ico" type="button" data-del="${esc(g.id)}" aria-label="Remover ${esc(g.name)}" title="Remover">✕</button>`:'';
-  return `<article class="tag"><div class="top"><div class="av" style="background:${hue(g.name)}">${initial}${WA}</div><div><h3 class="gname">${esc(g.name)}</h3><div class="meta"><span class="cat">${esc(g.cat)}</span>${date?`<span>Desde ${esc(date)}</span>`:''}</div></div></div><p class="desc">${esc(g.desc||'Grupo da comunidade de Flee the Facility.')}</p><div class="row"><a class="join" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${WA}Entrar no grupo</a><button class="ico" type="button" data-copy="${esc(link)}" aria-label="Copiar link de ${esc(g.name)}" title="Copiar link">${CP}</button>${del}</div></article>`;
+  const img=/^[\w-]+\.(webp|jpe?g|png)$/i.test(g.img||'')?g.img:'';
+  const natal=g.theme==='natal';
+  const av=img?`<img src="${esc(img)}" alt="">`:initial;
+  const head=natal&&img?`<div class="cover"><span class="ribbon">Edição de Natal</span><img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy"></div><div class="body">`:'';
+  return `<article class="tag${natal&&img?' natal':''}">${head}<div class="top"><div class="av" style="background:${img?'none':hue(g.name)}">${av}${WA}</div><div><h3 class="gname">${esc(g.name)}</h3><div class="meta"><span class="cat">${esc(g.cat)}</span>${date?`<span>Desde ${esc(date)}</span>`:''}</div></div></div><p class="desc">${esc(g.desc||'Grupo da comunidade de Flee the Facility.')}</p><div class="row"><a class="join" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${WA}Entrar no grupo</a><button class="ico" type="button" data-copy="${esc(link)}" aria-label="Copiar link de ${esc(g.name)}" title="Copiar link">${CP}</button>${del}</div>${head?'</div>':''}</article>`;
 }
 function render(){
   $('t-all').textContent=groups.length;
