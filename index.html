@@ -50,7 +50,9 @@ body{margin:0;background:radial-gradient(circle at 1px 1px,rgb(255 255 255 / .5)
 @keyframes swing{from{transform:rotate(25deg)}to{transform:rotate(-35deg)}}
 .wing{transform-box:fill-box;transform-origin:0% 60%;animation:wing .3s ease-in-out infinite alternate}
 @keyframes wing{from{transform:rotate(8deg)}to{transform:rotate(-14deg)}}
-.cats{display:none}.cats-on .cats{display:inline}.kbob{animation:rb .14s ease-in-out infinite alternate}
+.cats{display:none}.cats-on .cats{display:inline}.cats-on>.rb text{transform:translateY(-10px)}
+.hrt{transform-box:fill-box;transform-origin:center;animation:hrt 1.8s ease-in-out infinite}
+@keyframes hrt{0%{transform:translateY(2px) scale(.5);opacity:0}30%{opacity:1}60%{transform:translateY(-3px) scale(1.1);opacity:1}100%{transform:translateY(-7px) scale(.7);opacity:0}}.kbob{animation:rb .14s ease-in-out infinite alternate}
 .ktail{transform-box:fill-box;transform-origin:0% 100%;animation:tail .3s ease-in-out infinite alternate}
 .ninja{display:none}.ninja-on .ninja{display:inline}.ninja-on>.rb{display:none}
 .nband{transform-box:fill-box;transform-origin:0% 30%;animation:tail .22s ease-in-out infinite alternate}
@@ -508,7 +510,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-bet
 <circle cx="3" cy="-38.8" r="1.4" fill="#141018"/><circle cx="3.4" cy="-39.3" r=".45" fill="#fff"/>
 <ellipse cx="-.75" cy="-34.3" rx=".8" ry="1" fill="#3a2020"/>
 <circle cx="-6" cy="-35.4" r="1.2" fill="#f2a0a0" opacity=".6"/><circle cx="4.5" cy="-35.4" r="1.2" fill="#f2a0a0" opacity=".6"/>
-<text x="0" y="-55" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="10" fill="#fff" stroke="#3a2a4a" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Rafa</text></g></g><g transform="translate(144 0)"><ellipse cx="0" cy="1" rx="12" ry="3" fill="#000" opacity=".35"/><g class="rb" style="animation-delay:-.04s">
+<text x="0" y="-55" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="10" fill="#fff" stroke="#3a2a4a" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Rafa</text></g><g class="cats"><g class="rb" style="animation-delay:-.07s"><g transform="translate(-15 -44) scale(1.3)"><path class="hrt" style="animation-delay:0s" d="M0 -1.2c-1.2-2-4-.8-2.8 1.4L0 2.6l2.8-2.4C4 -2-1.2-3.2 0-1.2z" fill="#ff6b9a"/></g><g transform="translate(14 -50) scale(1.1)"><path class="hrt" style="animation-delay:-0.5s" d="M0 -1.2c-1.2-2-4-.8-2.8 1.4L0 2.6l2.8-2.4C4 -2-1.2-3.2 0-1.2z" fill="#f6a3bf"/></g><g transform="translate(-13 -24) scale(1)"><path class="hrt" style="animation-delay:-1s" d="M0 -1.2c-1.2-2-4-.8-2.8 1.4L0 2.6l2.8-2.4C4 -2-1.2-3.2 0-1.2z" fill="#ff8fb1"/></g><g transform="translate(15 -30) scale(1.4)"><path class="hrt" style="animation-delay:-1.4s" d="M0 -1.2c-1.2-2-4-.8-2.8 1.4L0 2.6l2.8-2.4C4 -2-1.2-3.2 0-1.2z" fill="#ff6b9a"/></g><g transform="translate(-17 -58) scale(0.9)"><path class="hrt" style="animation-delay:-0.8s" d="M0 -1.2c-1.2-2-4-.8-2.8 1.4L0 2.6l2.8-2.4C4 -2-1.2-3.2 0-1.2z" fill="#ffb3c9"/></g><g transform="translate(19 -40) scale(1)"><path class="hrt" style="animation-delay:-1.8s" d="M0 -1.2c-1.2-2-4-.8-2.8 1.4L0 2.6l2.8-2.4C4 -2-1.2-3.2 0-1.2z" fill="#ff8fb1"/></g><g transform="translate(-19 -34) scale(0.8)"><path class="hrt" style="animation-delay:-0.3s" d="M0 -1.2c-1.2-2-4-.8-2.8 1.4L0 2.6l2.8-2.4C4 -2-1.2-3.2 0-1.2z" fill="#f6a3bf"/></g><g transform="translate(18 -14) scale(0.9)"><path class="hrt" style="animation-delay:-1.2s" d="M0 -1.2c-1.2-2-4-.8-2.8 1.4L0 2.6l2.8-2.4C4 -2-1.2-3.2 0-1.2z" fill="#ffb3c9"/></g><g transform="translate(0 2.2)">
+<path class="ktail" d="M2.6 -51.6c2.4 0 3.4-1.6 3-3.6" stroke="#f4a65b" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<ellipse cx="0" cy="-53.2" rx="3.6" ry="2.6" fill="#f4a65b"/><ellipse cx="0" cy="-52.6" rx="1.8" ry="1.6" fill="#ffe2c4"/>
+<rect x="-2.6" y="-52.2" width="1.6" height="1.6" rx=".8" fill="#ffe2c4"/><rect x="1" y="-52.2" width="1.6" height="1.6" rx=".8" fill="#ffe2c4"/>
+<path d="M-2.9 -59.6l.4-3 2 1.8zM2.9 -59.6l-.4-3-2 1.8z" fill="#f4a65b"/><path d="M-2.5 -60.2l.2-1.5 1 .9zM2.5 -60.2l-.2-1.5-1 .9z" fill="#f6a3bf"/>
+<circle cx="0" cy="-57.6" r="3" fill="#f4a65b"/><path d="M-1 -60.4v1.2M0 -60.6v1.4M1 -60.4v1.2" stroke="#c9773a" stroke-width=".5"/>
+<path d="M-1.9 -57.9q.6-.6 1.2 0M.7 -57.9q.6-.6 1.2 0" stroke="#1b1120" stroke-width=".5" fill="none" stroke-linecap="round"/>
+<path d="M-.3 -56.6l.3.3.3-.3" stroke="#e687a8" stroke-width=".4" fill="none"/><circle cx="-2" cy="-56.4" r=".6" fill="#f6a3bf" opacity=".7"/><circle cx="2" cy="-56.4" r=".6" fill="#f6a3bf" opacity=".7"/>
+<path d="M-3.4 -57h-1.4M-3.3 -56.3l-1.3.3M3.4 -57h1.4M3.3 -56.3l1.3.3" stroke="#c9773a" stroke-width=".22"/>
+</g></g></g></g><g transform="translate(144 0)"><ellipse cx="0" cy="1" rx="12" ry="3" fill="#000" opacity=".35"/><g class="rb" style="animation-delay:-.04s">
 <path d="M-9 -42c-1 5 0 9 1 12l2.5-1-.5-9zM9 -42c1 5 0 9-1 12l-2.5-1 .5-9z" fill="#6e6456" stroke="#2e2924" stroke-width=".5"/>
 <g class="lg lg2"><rect x="7" y="-31" width="5" height="6" rx="1.5" fill="#f2f2f0" stroke="#c9c9c4" stroke-width=".4"/><rect x="7" y="-26" width="5" height="9" rx="2" fill="#e4cba2"/><path d="M8 -24l2.5 2M10.5 -24.5l-1.5 3" stroke="#6a5a48" stroke-width=".4" fill="none"/><circle cx="8.5" cy="-18.5" r=".45" fill="#555"/><circle cx="10.5" cy="-18.5" r=".45" fill="#555"/></g>
 <g class="lg"><rect x="-6" y="-16" width="5" height="13" rx="1.5" fill="#26262b"/><path d="M-5.5 -13l3 1.5M-5 -9l3.5-1M-4.5 -6.5l2.5 1" stroke="#9a9aa0" stroke-width=".5" fill="none"/><rect x="-7" y="-4" width="7" height="4" rx="2" fill="#0d0d10"/></g>
