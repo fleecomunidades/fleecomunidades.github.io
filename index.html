@@ -209,6 +209,9 @@ main{padding-block:26px 56px}
 .chrome .join:hover{filter:brightness(1.06);box-shadow:0 8px 26px -6px rgb(255 255 255 / .7)}
 .chrome .ico{background:rgb(255 255 255 / .06);border-color:rgb(255 255 255 / .3);color:#fff}
 .chrome .ico:hover{border-color:#fff;color:#fff}
+.owner{position:absolute;top:8px;right:10px;z-index:3;width:46px;height:92px;filter:drop-shadow(0 4px 6px rgb(0 0 0 / .6));animation:idle 2.6s ease-in-out infinite}
+.owner svg{width:100%;height:100%;display:block;overflow:visible}
+@keyframes idle{50%{transform:translateY(-3px)}}
 .msg{padding:44px 20px;text-align:center;color:var(--soft);border:1px dashed var(--line);border-radius:20px;grid-column:1/-1}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:linear-gradient(135deg,#ffb3cf,#c3a8ff);color:#1a0f22;padding:10px 20px;border-radius:999px;font-weight:700;font-size:14px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
@@ -230,7 +233,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-bet
 @media(max-width:600px){.fside{text-align:left}}
 @media(max-width:760px){.altar{grid-template-columns:minmax(0,1fr);padding:22px 20px}.relic{max-width:340px;margin-block:-6px -10px}}
 @media(max-width:600px){.intro{margin-top:-40px}.title,.add form{padding:18px}.add form{grid-template-columns:minmax(0,1fr)}.stat{padding:6px 14px}.stat b{font-size:22px}.count{margin-left:0}}
-@media(prefers-reduced-motion:reduce){.hero *,.relic *,.spk{animation:none!important}.tag{transition:none}}
+@media(prefers-reduced-motion:reduce){.hero *,.relic *,.spk,.owner{animation:none!important}.tag{transition:none}}
 </style></head><body>
 <div class="hero" aria-hidden="true">
   <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid slice">
@@ -564,6 +567,14 @@ function when(ts){if(!ts)return'';const d=new Date(ts+'T12:00:00');return isNaN(
 const WA='<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>';
 const CP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
 const ANJO='<svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff"><path d="M40 30l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M270 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M230 120l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/><path d="M80 110l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></g><g fill="#fff" opacity=".95"><path d="M150 82c-20-30-62-34-76-18 12 2 22 8 28 14-12-2-24 0-32 8 14 0 28 4 38 10-8 2-14 6-18 12 22-4 46-6 60-26z"/><path d="M170 82c20-30 62-34 76-18-12 2-22 8-28 14 12-2 24 0 32 8-14 0-28 4-38 10 8 2 14 6 18 12-22-4-46-6-60-26z"/></g><g><path d="M160 84c-14-18-42-24-46-10s24 22 46 10z" fill="#f6b3c8"/><path d="M160 84c14-18 42-24 46-10s-24 22-46 10z" fill="#f6b3c8"/><path d="M160 84c-6 12-14 28-24 40M160 84c6 12 14 28 24 40" stroke="#f6b3c8" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="160" cy="84" r="8" fill="#e687a8"/></g></svg>';
+function ownerFig(name){
+  if(!name)return '';
+  const t=[...document.querySelectorAll('.chase text')].find(x=>x.textContent.trim().toLowerCase()===String(name).trim().toLowerCase());
+  if(!t)return '';
+  const g=t.closest('.rb').cloneNode(true);
+  [g,...g.querySelectorAll('*')].forEach(el=>{el.removeAttribute('class');el.removeAttribute('style');});
+  return `<div class="owner" title="Responsável pelo grupo: ${esc(name)}"><svg viewBox="-17 -67 34 70" role="img" aria-label="Responsável pelo grupo: ${esc(name)}">${g.outerHTML}</svg></div>`;
+}
 function card(g){
   const initial=esc((g.name||'?').trim().charAt(0).toUpperCase());
   const link=okLink(g.link)?g.link:'#';
@@ -576,7 +587,8 @@ function card(g){
   const anjo=g.theme==='anjo';
   const chrome=g.theme==='chrome'&&img;
   const SPK='<span class="spk k1"></span><span class="spk k2"></span><span class="spk k3"></span><span class="spk k4"></span>';
-  const head=chrome?`<div class="cover"><span class="ribbon">✦ Novo</span>${SPK}<img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy"></div><div class="body">`:anjo?`<div class="cover"><span class="ribbon">🤍 Loja oficial</span>${img?`<img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy">`:ANJO}</div><div class="body">`:natal&&img?`<div class="cover"><span class="ribbon">Edição de Natal</span><img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy"></div><div class="body">`:'';
+  const own=ownerFig(g.owner);
+  const head=chrome?`<div class="cover">${own}<span class="ribbon">✦ Novo</span>${SPK}<img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy"></div><div class="body">`:anjo?`<div class="cover">${own}<span class="ribbon">🤍 Loja oficial</span>${img?`<img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy">`:ANJO}</div><div class="body">`:natal&&img?`<div class="cover">${own}<span class="ribbon">Edição de Natal</span><img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy"></div><div class="body">`:'';
   return `<article class="tag${chrome?' chrome':anjo?' anjo':natal&&img?' natal':''}">${head}<div class="top"><div class="av" style="background:${img?'none':hue(g.name)}">${av}${WA}</div><div><h3 class="gname">${esc(g.name)}</h3><div class="meta"><span class="cat">${esc(g.cat)}</span>${date?`<span>Desde ${esc(date)}</span>`:''}</div></div></div><p class="desc">${esc(g.desc||'Grupo da comunidade de Flee the Facility.')}</p><div class="row"><a class="join" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${WA}Entrar no grupo</a><button class="ico" type="button" data-copy="${esc(link)}" aria-label="Copiar link de ${esc(g.name)}" title="Copiar link">${CP}</button>${del}</div>${head?'</div>':''}</article>`;
 }
 function render(){
