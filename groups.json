@@ -5,7 +5,8 @@
     "cat": "Vendas",
     "desc": "Marretas, sets e novidades da Lucky Store. Quantidades divulgadas aqui!",
     "at": "2026-12-04",
-    "theme": "anjo"
+    "theme": "anjo",
+    "img": "lucky.webp"
   },
   {
     "name": "Celestial Store x Lucky Store",
