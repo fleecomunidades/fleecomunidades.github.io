@@ -33,8 +33,13 @@
   {
     "name": "Lana Forn",
     "link": "https://chat.whatsapp.com/ETpBshl0a4Z11UosIfSlmL?s=cl&p=a&mlu=4&ilr=4&iam=2",
-    "cat": "Comunidade",
-    "desc": "Grupo oficial Lana Forn. Novidades e conversas da comunidade.",
+    "cat": [
+      "Fornecedor",
+      "Vendas",
+      "Comunidade",
+      "Trocas"
+    ],
+    "desc": "Grupo oficial Lana Forn: fornecimento, vendas, trocas e comunidade em um só lugar.",
     "at": "2026-12-04",
     "img": "lana.webp",
     "theme": "chrome",
