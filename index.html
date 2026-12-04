@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
 <meta name="theme-color" content="#110a1b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Nunito:wght@400;600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Nunito:wght@400;600;700;800&family=Pinyon+Script&family=Lobster&display=swap" rel="stylesheet">
 <style>
 /* VOICE mystical night: dreamy, a little magical, still friendly
    IDEA a relic altar: the jeweled hammer levitates over a rune circle as the portal to every group
@@ -193,6 +193,30 @@ main{padding-block:26px 56px}
 .chrome .ribbon{position:absolute;top:12px;left:12px;z-index:2;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;color:#111;background:linear-gradient(135deg,#ffffff,#b9b9c2 45%,#f4f4f7 60%,#8d8d96);box-shadow:0 4px 12px rgb(0 0 0 / .5)}
 .chrome .spk{position:absolute;z-index:2;width:14px;height:14px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 4px #fff);animation:spk 2.6s ease-in-out infinite}
 .chrome .k1{top:22%;right:14%}.chrome .k2{top:58%;left:10%;width:10px;height:10px;animation-delay:-.8s}.chrome .k3{top:40%;right:30%;width:8px;height:8px;animation-delay:-1.5s}.chrome .k4{top:12%;left:42%;width:9px;height:9px;animation-delay:-2s}
+.tag.abobora{position:relative;overflow:hidden;padding:0;border:2px solid #f2c36b;background:radial-gradient(circle,rgb(255 214 120 / .14) 1.2px,transparent 1.8px) 0 0/16px 16px,linear-gradient(175deg,#4a43b0,#2a2470 55%,#1a1650);color:#f4f1ff;box-shadow:0 16px 34px -18px rgb(255 150 40 / .7)}
+.tag.abobora:hover{border-color:#ffd98a;box-shadow:0 18px 42px -14px rgb(255 170 60 / .85)}
+.abobora .cover{position:relative;height:190px;overflow:hidden;background:#2a2470}
+.abobora .cover img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
+.abobora .cover::after{content:"";position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(to top,#2a2470,transparent)}
+.abobora .ribbon{position:absolute;top:12px;left:12px;z-index:2;color:#2a2470;font-size:12px;font-weight:800;padding:4px 10px;border-radius:8px;background:linear-gradient(180deg,#ffe27a,#f5a524);border:1.5px solid #fff3c4;box-shadow:0 4px 12px rgb(0 0 0 / .35)}
+.abobora .spk{position:absolute;z-index:2;width:14px;height:14px;background:#ffe27a;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 4px #ffb347);animation:spk 2.6s ease-in-out infinite}
+.abobora .k1{top:22%;right:16%}.abobora .k2{top:60%;left:10%;width:10px;height:10px;animation-delay:-.8s}.abobora .k3{top:42%;right:34%;width:8px;height:8px;animation-delay:-1.5s}.abobora .k4{top:14%;left:44%;width:9px;height:9px;animation-delay:-2s}
+.abobora .candy{position:absolute;left:0;right:0;bottom:0;height:6px;z-index:2;background:repeating-linear-gradient(90deg,#fff6dc 0 14px,#ffb02e 14px 28px,#ff7a1a 28px 42px)}
+.abobora .body{display:flex;flex-direction:column;gap:14px;padding:0 18px 18px;margin-top:-34px;position:relative;z-index:3}
+.abobora .top{align-items:flex-end}
+.abobora .av{background:none!important;border:2px solid #f2c36b;overflow:visible;box-shadow:0 0 14px rgb(255 170 60 / .45)}
+.abobora .av img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.abobora .av svg{border-color:#2a2470}
+.abobora .gname{font-family:Lobster,cursive;font-weight:400;font-size:25px;line-height:1.1;color:#ffd36b;-webkit-text-stroke:.6px #7a3d00;text-shadow:0 2px 0 #4a43b0,0 3px 10px rgb(0 0 0 / .5)}
+.abobora .meta{color:#cfc8ff}
+.abobora .cat{background:#ffb02e;color:#2a2470}
+.abobora .desc{color:#e6e1ff}
+.abobora .row{border-top:1px dashed rgb(242 195 107 / .5)}
+.abobora .join{color:#2a2470;background:radial-gradient(circle,rgb(255 255 255 / .4) 1px,transparent 1.6px) 0 0/11px 11px,linear-gradient(180deg,#ffd66b,#ff9a1f);border:1.5px solid #c26a08;box-shadow:0 8px 18px -8px rgb(0 0 0 / .6),inset 0 1px 0 rgb(255 255 255 / .5)}
+.abobora .join svg,.abobora .join svg path{fill:#2a2470}
+.abobora .join:hover{filter:brightness(1.07);box-shadow:0 8px 24px -6px rgb(255 170 60 / .9),inset 0 1px 0 rgb(255 255 255 / .5)}
+.abobora .ico{background:rgb(255 255 255 / .08);border-color:rgb(242 195 107 / .55);color:#ffd36b}
+.abobora .ico:hover{border-color:#ffd98a;color:#fff}
 @keyframes spk{0%,100%{transform:scale(.3) rotate(0);opacity:.2}50%{transform:scale(1) rotate(45deg);opacity:1}}
 .chrome .body{display:flex;flex-direction:column;gap:14px;padding:0 18px 18px;margin-top:-34px;position:relative;z-index:1}
 .chrome .top{align-items:flex-end}
@@ -588,8 +612,9 @@ function card(g){
   const chrome=g.theme==='chrome'&&img;
   const SPK='<span class="spk k1"></span><span class="spk k2"></span><span class="spk k3"></span><span class="spk k4"></span>';
   const own=ownerFig(g.owner);
-  const head=chrome?`<div class="cover">${own}<span class="ribbon">✦ Novo</span>${SPK}<img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy"></div><div class="body">`:anjo?`<div class="cover">${own}<span class="ribbon">🤍 Loja oficial</span>${img?`<img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy">`:ANJO}</div><div class="body">`:natal&&img?`<div class="cover">${own}<span class="ribbon">Edição de Natal</span><img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy"></div><div class="body">`:'';
-  return `<article class="tag${chrome?' chrome':anjo?' anjo':natal&&img?' natal':''}">${head}<div class="top"><div class="av" style="background:${img?'none':hue(g.name)}">${av}${WA}</div><div><h3 class="gname">${esc(g.name)}</h3><div class="meta"><span class="cat">${esc(g.cat)}</span>${date?`<span>Desde ${esc(date)}</span>`:''}</div></div></div><p class="desc">${esc(g.desc||'Grupo da comunidade de Flee the Facility.')}</p><div class="row"><a class="join" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${WA}Entrar no grupo</a><button class="ico" type="button" data-copy="${esc(link)}" aria-label="Copiar link de ${esc(g.name)}" title="Copiar link">${CP}</button>${del}</div>${head?'</div>':''}</article>`;
+  const abob=g.theme==='abobora'&&img;
+  const head=abob?`<div class="cover">${own}<span class="ribbon">🎃 Fornecimento</span>${SPK}<span class="candy"></span><img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy"></div><div class="body">`:chrome?`<div class="cover">${own}<span class="ribbon">✦ Novo</span>${SPK}<img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy"></div><div class="body">`:anjo?`<div class="cover">${own}<span class="ribbon">🤍 Loja oficial</span>${img?`<img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy">`:ANJO}</div><div class="body">`:natal&&img?`<div class="cover">${own}<span class="ribbon">Edição de Natal</span><img src="${esc(img)}" alt="Imagem do grupo ${esc(g.name)}" loading="lazy"></div><div class="body">`:'';
+  return `<article class="tag${abob?' abobora':chrome?' chrome':anjo?' anjo':natal&&img?' natal':''}">${head}<div class="top"><div class="av" style="background:${img?'none':hue(g.name)}">${av}${WA}</div><div><h3 class="gname">${esc(g.name)}</h3><div class="meta"><span class="cat">${esc(g.cat)}</span>${date?`<span>Desde ${esc(date)}</span>`:''}</div></div></div><p class="desc">${esc(g.desc||'Grupo da comunidade de Flee the Facility.')}</p><div class="row"><a class="join" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${WA}Entrar no grupo</a><button class="ico" type="button" data-copy="${esc(link)}" aria-label="Copiar link de ${esc(g.name)}" title="Copiar link">${CP}</button>${del}</div>${head?'</div>':''}</article>`;
 }
 function render(){
   $('t-all').textContent=groups.length;
