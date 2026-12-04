@@ -8,7 +8,7 @@
 <style>
 /* VOICE community noticeboard, coquette: soft, friendly, a little sweet
    IDEA a ribboned corkboard of invitation tags, one per WhatsApp group
-   PICTURE drawn hero: hammer, gem and chat bubbles floating over a blush band
+   PICTURE drawn hero: a dim facility room with hacking computers, a freeze pod, an exit door and the floating hammer
    COLOUR blush ground, plum ink, rose working colour, lavender accent, WhatsApp green for "Entrar"
    TYPE Playfair Display italic + Nunito
    LAYOUT hero band, title card overlapping its foot, add form, sticky search, tag grid; phone 1-2 columns */
@@ -18,10 +18,30 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .wrap{max-width:1240px;margin:0 auto}
 .pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-.hero{position:relative;height:clamp(220px,36vw,380px);overflow:hidden;background:radial-gradient(circle,color-mix(in srgb,var(--rose) 22%,transparent) 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(160deg,var(--hero),var(--bg))}
+.hero{position:relative;height:clamp(240px,40vw,420px);overflow:hidden;background:#1b1120}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
-.float{animation:bob 5s ease-in-out infinite}.f2{animation-delay:-2.5s}
-@keyframes bob{50%{transform:translateY(-8px)}}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(to top,var(--bg),transparent)}
+
+.float{animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.flick{animation:flick 7s infinite}
+@keyframes flick{0%,90%,94%,97%,100%{opacity:1}92%{opacity:.15}95.5%{opacity:.3}}
+.scroll{animation:scroll 5s steps(7) infinite}.s2{animation-duration:6.5s}
+@keyframes scroll{to{transform:translateY(-56px)}}
+.prog{transform-box:fill-box;transform-origin:left center;animation:prog 8s ease-in-out infinite}
+@keyframes prog{0%{transform:scaleX(.04)}80%,100%{transform:scaleX(1)}}
+.blink{animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+.pulse{animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.spin{transform-box:view-box;transform-origin:640px 62px;animation:spin 3.5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bub{animation:bub 4s ease-in infinite;opacity:0}.b2{animation-delay:-1s}.b3{animation-delay:-2s}.b4{animation-delay:-3s}
+@keyframes bub{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-140px);opacity:0}}
+.pop{transform-box:fill-box;transform-origin:left bottom;animation:pop 5s ease-in-out infinite}
+@keyframes pop{0%,55%,100%{transform:scale(1)}62%{transform:scale(1.15)}70%{transform:scale(1)}}
+.dust{animation:dust 10s linear infinite;opacity:0}.d2{animation-delay:-2s}.d3{animation-delay:-4s}.d4{animation-delay:-6s}.d5{animation-delay:-8s}
+@keyframes dust{0%{transform:translate(0,0);opacity:0}20%{opacity:.6}100%{transform:translate(40px,-200px);opacity:0}}
 .intro{position:relative;margin-top:-70px;z-index:2}
 .title{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;box-shadow:0 10px 30px -18px color-mix(in srgb,var(--rose) 60%,transparent)}
 .name-row{display:flex;align-items:center;gap:14px}
@@ -77,41 +97,131 @@ main{padding-block:22px 48px}
 footer{border-top:1px solid var(--line);padding-block:22px;color:var(--soft);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
 @media(max-width:600px){.intro{margin-top:-40px}.title,.add form{padding:18px}.add form{grid-template-columns:minmax(0,1fr)}.stat{padding:6px 14px}.stat b{font-size:22px}.count{margin-left:0}}
-@media(prefers-reduced-motion:reduce){.float{animation:none}.tag{transition:none}.tag:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero *{animation:none!important}.tag{transition:none}.tag:hover{transform:none}}
 </style></head><body>
 <div class="hero" aria-hidden="true">
   <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid slice">
     <defs>
+      <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1120"/><stop offset="1" stop-color="#2c1b2f"/></linearGradient>
+      <linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1b2c"/><stop offset="1" stop-color="#140b15"/></linearGradient>
+      <linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d2c40"/><stop offset=".5" stop-color="#5a4560"/><stop offset="1" stop-color="#2e2031"/></linearGradient>
+      <linearGradient id="gScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4a29"/><stop offset="1" stop-color="#062012"/></linearGradient>
+      <linearGradient id="gPod" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fe7ff" stop-opacity=".55"/><stop offset=".35" stop-color="#bff4ff" stop-opacity=".75"/><stop offset="1" stop-color="#3fb8e0" stop-opacity=".45"/></linearGradient>
       <linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6a3bf"/><stop offset="1" stop-color="#c95b80"/></linearGradient>
       <linearGradient id="gWa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fe09a"/><stop offset="1" stop-color="#1f9d55"/></linearGradient>
       <linearGradient id="gGem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3d9ff"/><stop offset="1" stop-color="#8d74d6"/></linearGradient>
-      <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9876b"/><stop offset="1" stop-color="#8a5d46"/></linearGradient>
-      <path id="star" d="M0-10L3-3 10 0 3 3 0 10-3 3-10 0-3-3Z"/>
+      <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9876b"/><stop offset="1" stop-color="#7a4f3b"/></linearGradient>
+      <linearGradient id="gSpill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dffb0" stop-opacity=".35"/><stop offset="1" stop-color="#7dffb0" stop-opacity="0"/></linearGradient>
+      <linearGradient id="gCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <radialGradient id="gVig" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+      <pattern id="pPanel" width="120" height="300" patternUnits="userSpaceOnUse"><rect width="120" height="300" fill="none" stroke="#fff" stroke-opacity=".05"/><circle cx="8" cy="8" r="2" fill="#fff" fill-opacity=".08"/><circle cx="112" cy="8" r="2" fill="#fff" fill-opacity=".08"/><circle cx="8" cy="292" r="2" fill="#fff" fill-opacity=".08"/></pattern>
+      <pattern id="pHaz" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="24" height="24" fill="#2a1a2c"/><rect width="12" height="24" fill="#c95b80"/></pattern>
+      <pattern id="pGrate" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#140b15"/><rect x="1" y="1" width="6" height="3" fill="#3d2c40"/></pattern>
+      <clipPath id="cA"><rect x="-51" y="8" width="102" height="58" rx="4"/></clipPath>
+      <filter id="fBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
     </defs>
-    <g fill="#fff" opacity=".85"><use href="#star" x="140" y="70"/><use href="#star" x="420" y="50" transform="scale(1)"/><use href="#star" x="1040" y="80"/><use href="#star" x="880" y="40"/><use href="#star" x="260" y="210"/><use href="#star" x="1130" y="230"/></g>
+
+    <!-- wall -->
+    <rect width="1200" height="300" fill="url(#gWall)"/>
+    <rect width="1200" height="300" fill="url(#pPanel)"/>
+    <rect y="226" width="1200" height="14" fill="url(#pHaz)" opacity=".75"/>
+    <rect y="292" width="1200" height="8" fill="#0d070e"/>
+    <!-- pipes -->
+    <rect y="18" width="1200" height="10" fill="url(#gMetal)"/><rect y="34" width="1200" height="6" fill="#3d2c40"/>
+    <g fill="#5a4560"><rect x="90" y="14" width="10" height="18" rx="2"/><rect x="330" y="14" width="10" height="18" rx="2"/><rect x="700" y="14" width="10" height="18" rx="2"/><rect x="950" y="14" width="10" height="18" rx="2"/></g>
+    <!-- ceiling lights -->
+    <g><rect x="170" y="0" width="150" height="9" rx="3" fill="#fff6fb"/><polygon points="170,9 320,9 400,300 90,300" fill="url(#gCone)"/></g>
+    <g class="flick"><rect x="880" y="0" width="150" height="9" rx="3" fill="#fff6fb"/><polygon points="880,9 1030,9 1110,300 800,300" fill="url(#gCone)"/></g>
+    <!-- vents -->
+    <rect x="480" y="60" width="70" height="40" rx="4" fill="url(#pGrate)" stroke="#5a4560" stroke-width="3"/>
+    <rect x="1120" y="70" width="60" height="34" rx="4" fill="url(#pGrate)" stroke="#5a4560" stroke-width="3"/>
+    <!-- alarm light -->
+    <g class="spin"><polygon points="640,62 300,-40 300,120" fill="#ff4d6d" opacity=".1"/><polygon points="640,62 980,-40 980,120" fill="#ff4d6d" opacity=".1"/></g>
+    <rect x="624" y="66" width="32" height="6" rx="2" fill="#5a4560"/>
+    <path d="M626 66a14 14 0 0 1 28 0z" fill="#ff4d6d" class="pulse"/>
+
+    <!-- floor -->
+    <rect y="300" width="1200" height="80" fill="url(#gFloor)"/>
+    <g stroke="#fff" stroke-opacity=".06" stroke-width="2"><line x1="0" y1="318" x2="1200" y2="318"/><line x1="0" y1="342" x2="1200" y2="342"/><line x1="0" y1="370" x2="1200" y2="370"/>
+      <line x1="0" y1="300" x2="-960" y2="380"/><line x1="150" y1="300" x2="-570" y2="380"/><line x1="300" y1="300" x2="-180" y2="380"/><line x1="450" y1="300" x2="210" y2="380"/><line x1="600" y1="300" x2="600" y2="380"/><line x1="750" y1="300" x2="990" y2="380"/><line x1="900" y1="300" x2="1380" y2="380"/><line x1="1050" y1="300" x2="1770" y2="380"/></g>
+
+    <!-- exit door -->
+    <g transform="translate(1060 130)">
+      <polygon points="-40,170 40,170 95,250 -60,250" fill="url(#gSpill)"/>
+      <rect x="-56" y="-2" width="112" height="174" fill="#0d070e"/>
+      <rect x="-48" y="6" width="96" height="164" fill="#7dffb0" opacity=".35"/>
+      <polygon points="-48,6 10,14 10,164 -48,170" fill="url(#gMetal)"/>
+      <circle cx="0" cy="92" r="4" fill="#c9b6cc"/>
+      <rect x="-38" y="-34" width="76" height="22" rx="4" fill="#0b2c18" stroke="#5fe09a" stroke-width="2"/>
+      <text x="0" y="-18" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#7dffb0" class="pulse">SAÍDA</text>
+    </g>
+
+    <!-- computer B (far left) -->
+    <g transform="translate(150 192) scale(.82)">
+      <rect x="-80" y="80" width="160" height="80" fill="#5fe09a" filter="url(#fBlur)" opacity=".18"/>
+      <rect x="-60" y="0" width="120" height="80" rx="8" fill="url(#gMetal)"/>
+      <rect x="-51" y="8" width="102" height="58" rx="4" fill="url(#gScreen)"/>
+      <g clip-path="url(#cA)"><g class="scroll s2" fill="#5fe09a" opacity=".75"><rect x="-44" y="14" width="60" height="3"/><rect x="-44" y="22" width="40" height="3"/><rect x="-44" y="30" width="72" height="3"/><rect x="-44" y="38" width="30" height="3"/><rect x="-44" y="46" width="55" height="3"/><rect x="-44" y="54" width="66" height="3"/><rect x="-44" y="62" width="38" height="3"/><rect x="-44" y="70" width="60" height="3"/><rect x="-44" y="78" width="40" height="3"/><rect x="-44" y="86" width="72" height="3"/><rect x="-44" y="94" width="30" height="3"/><rect x="-44" y="102" width="55" height="3"/><rect x="-44" y="110" width="66" height="3"/><rect x="-44" y="118" width="38" height="3"/></g></g>
+      <rect x="-8" y="80" width="16" height="10" fill="#2e2031"/>
+      <rect x="-85" y="90" width="170" height="10" rx="2" fill="#4a3650"/><rect x="-75" y="100" width="8" height="40" fill="#2e2031"/><rect x="67" y="100" width="8" height="40" fill="#2e2031"/>
+      <rect x="-40" y="84" width="60" height="6" rx="2" fill="#2e2031"/>
+    </g>
+
+    <!-- computer A (main) -->
+    <g transform="translate(390 170)">
+      <rect x="-80" y="0" width="160" height="90" fill="#5fe09a" filter="url(#fBlur)" opacity=".3" class="pulse"/>
+      <rect x="-60" y="0" width="120" height="80" rx="8" fill="url(#gMetal)"/>
+      <rect x="-54" y="4" width="108" height="2" rx="1" fill="#fff" opacity=".15"/>
+      <rect x="-51" y="8" width="102" height="58" rx="4" fill="url(#gScreen)"/>
+      <g clip-path="url(#cA)"><g class="scroll" fill="#5fe09a" opacity=".8"><rect x="-44" y="14" width="50" height="3"/><rect x="-44" y="22" width="70" height="3"/><rect x="-44" y="30" width="34" height="3"/><rect x="-44" y="38" width="62" height="3"/><rect x="-44" y="46" width="44" height="3"/><rect x="-44" y="54" width="76" height="3"/><rect x="-44" y="62" width="28" height="3"/><rect x="-44" y="70" width="50" height="3"/><rect x="-44" y="78" width="70" height="3"/><rect x="-44" y="86" width="34" height="3"/><rect x="-44" y="94" width="62" height="3"/><rect x="-44" y="102" width="44" height="3"/><rect x="-44" y="110" width="76" height="3"/><rect x="-44" y="118" width="28" height="3"/></g>
+        <rect x="-51" y="50" width="102" height="16" fill="#062012"/>
+        <rect x="-44" y="55" width="88" height="6" rx="3" fill="#0b2c18" stroke="#5fe09a" stroke-opacity=".5"/>
+        <rect x="-44" y="55" width="88" height="6" rx="3" fill="#7dffb0" class="prog"/></g>
+      <rect x="-60" y="62" width="120" height="18" rx="0" fill="url(#gMetal)"/>
+      <circle cx="46" cy="72" r="3" fill="#7dffb0" class="blink"/>
+      <rect x="-8" y="80" width="16" height="10" fill="#2e2031"/>
+      <rect x="-90" y="90" width="180" height="10" rx="2" fill="#4a3650"/><rect x="-80" y="100" width="8" height="35" fill="#2e2031"/><rect x="72" y="100" width="8" height="35" fill="#2e2031"/>
+      <rect x="-45" y="84" width="64" height="6" rx="2" fill="#2e2031"/><rect x="28" y="84" width="14" height="6" rx="3" fill="#2e2031"/>
+      <!-- notification bubble -->
+      <g transform="translate(-112 -46)"><g class="pop">
+        <path d="M0 0h58a12 12 0 0 1 12 12v16a12 12 0 0 1-12 12h-40l-14 10 3-10h-7a12 12 0 0 1-12-12v-16a12 12 0 0 1 12-12z" transform="translate(12 0)" fill="url(#gWa)"/>
+        <circle cx="32" cy="20" r="4" fill="#fff"/><circle cx="46" cy="20" r="4" fill="#fff"/><circle cx="60" cy="20" r="4" fill="#fff"/>
+      </g></g>
+    </g>
+
+    <!-- freeze pod -->
+    <g transform="translate(830 84)">
+      <rect x="-6" y="-60" width="12" height="62" fill="url(#gMetal)"/>
+      <ellipse cx="0" cy="110" rx="80" ry="110" fill="#5fd8ff" filter="url(#fBlur)" opacity=".22" class="pulse"/>
+      <rect x="-46" y="0" width="92" height="200" rx="46" fill="url(#gMetal)"/>
+      <rect x="-35" y="14" width="70" height="168" rx="35" fill="#0e2a36"/>
+      <rect x="-35" y="14" width="70" height="168" rx="35" fill="url(#gPod)"/>
+      <g fill="#fff" opacity=".7"><rect x="-24" y="34" width="6" height="110" rx="3" opacity=".5"/><path d="M-30 160l10-12 6 10 8-14 8 12 8-10 10 14v10h-50z" opacity=".55"/></g>
+      <g fill="#e6fbff"><circle class="bub" cx="-8" cy="170" r="3"/><circle class="bub b2" cx="10" cy="170" r="2.5"/><circle class="bub b3" cx="0" cy="170" r="3.5"/><circle class="bub b4" cx="18" cy="170" r="2"/></g>
+      <rect x="-56" y="194" width="112" height="24" rx="6" fill="#2e2031"/>
+      <rect x="-40" y="203" width="80" height="5" rx="2.5" fill="#7fe7ff" class="pulse"/>
+    </g>
+
+    <!-- beast hammer -->
     <g class="float">
-      <ellipse cx="600" cy="330" rx="150" ry="14" fill="#000" opacity=".08"/>
-      <g transform="rotate(-24 600 200)">
-        <rect x="585" y="150" width="30" height="190" rx="12" fill="url(#gWood)"/>
-        <rect x="588" y="155" width="6" height="175" rx="3" fill="#fff" opacity=".25"/>
-        <rect x="500" y="90" width="200" height="86" rx="22" fill="url(#gRose)"/>
-        <rect x="510" y="96" width="180" height="14" rx="7" fill="#fff" opacity=".35"/>
-        <rect x="490" y="104" width="22" height="58" rx="8" fill="#a8466a"/><rect x="688" y="104" width="22" height="58" rx="8" fill="#a8466a"/>
-        <path d="M600 110l20 23-20 23-20-23z" fill="url(#gGem)" stroke="#fff" stroke-width="2"/>
+      <ellipse cx="610" cy="320" rx="130" ry="12" fill="#000" opacity=".35"/>
+      <g transform="rotate(-22 610 200)">
+        <rect x="596" y="150" width="28" height="180" rx="12" fill="url(#gWood)"/>
+        <g fill="#4a2a20" opacity=".5"><rect x="596" y="220" width="28" height="5"/><rect x="596" y="240" width="28" height="5"/><rect x="596" y="260" width="28" height="5"/></g>
+        <rect x="599" y="155" width="6" height="165" rx="3" fill="#fff" opacity=".2"/>
+        <ellipse cx="610" cy="130" rx="110" ry="50" fill="#ff7aa5" filter="url(#fBlur)" opacity=".35" class="pulse"/>
+        <rect x="510" y="92" width="200" height="82" rx="22" fill="url(#gRose)"/>
+        <rect x="520" y="98" width="180" height="13" rx="6" fill="#fff" opacity=".35"/>
+        <rect x="500" y="104" width="22" height="58" rx="8" fill="#a8466a"/><rect x="698" y="104" width="22" height="58" rx="8" fill="#a8466a"/>
+        <g fill="#7a2f4c"><circle cx="540" cy="160" r="3"/><circle cx="680" cy="160" r="3"/><circle cx="540" cy="106" r="3"/><circle cx="680" cy="106" r="3"/></g>
+        <path d="M610 108l22 25-22 25-22-25z" fill="url(#gGem)" stroke="#fff" stroke-width="2"/>
+        <path d="M610 108l-22 25h44z" fill="#fff" opacity=".35"/>
       </g>
     </g>
-    <g class="float f2">
-      <ellipse cx="270" cy="330" rx="90" ry="10" fill="#000" opacity=".07"/>
-      <path d="M190 110h170a32 32 0 0 1 32 32v62a32 32 0 0 1-32 32h-96l-40 34 8-34h-42a32 32 0 0 1-32-32v-62a32 32 0 0 1 32-32z" fill="url(#gWa)"/>
-      <rect x="200" y="118" width="150" height="12" rx="6" fill="#fff" opacity=".3"/>
-      <circle cx="232" cy="174" r="11" fill="#fff"/><circle cx="275" cy="174" r="11" fill="#fff"/><circle cx="318" cy="174" r="11" fill="#fff"/>
-    </g>
-    <g class="float">
-      <ellipse cx="950" cy="330" rx="100" ry="10" fill="#000" opacity=".07"/>
-      <path d="M860 140h190a30 30 0 0 1 30 30v56a30 30 0 0 1-30 30h-36l8 32-38-32h-124a30 30 0 0 1-30-30v-56a30 30 0 0 1 30-30z" fill="#fff"/>
-      <path d="M955 178c-8-14-30-10-30 6 0 16 30 30 30 30s30-14 30-30c0-16-22-20-30-6z" fill="url(#gRose)"/>
-      <circle cx="880" cy="198" r="8" fill="var(--lav)"/><circle cx="1030" cy="198" r="8" fill="var(--lav)"/>
-    </g>
+
+    <!-- dust -->
+    <g fill="#fff"><circle class="dust" cx="250" cy="290" r="1.6"/><circle class="dust d2" cx="520" cy="300" r="1.2"/><circle class="dust d3" cx="700" cy="280" r="1.8"/><circle class="dust d4" cx="960" cy="295" r="1.3"/><circle class="dust d5" cx="430" cy="260" r="1"/><circle class="dust d2" cx="1120" cy="290" r="1.5"/><circle class="dust d4" cx="80" cy="270" r="1.2"/></g>
+    <rect width="1200" height="380" fill="url(#gVig)"/>
   </svg>
 </div>
 
