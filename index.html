@@ -760,12 +760,37 @@ svg.vmega .petbob{filter:url(#megaTint)}
 :root[data-frame=mega] .mframe::after{animation:mpulse 3s ease-in-out infinite}
 @keyframes mpulse{50%{box-shadow:inset 0 0 0 1px rgb(255 255 255 / .9),inset 0 0 34px rgb(255 95 210 / .35),inset 0 0 80px rgb(65 240 255 / .18)}}
 @media(prefers-reduced-motion:reduce){.mfx{display:none!important}:root[data-frame] .sframe::after,:root[data-frame] .mframe::after{animation:none}}
+
+/* MESTRE NEON: moldura de letreiro neon */
+.nframe{display:none;position:fixed;inset:0;z-index:81;pointer-events:none}
+:root[data-frame=neon] .nframe{display:block}
+.nframe::before{content:"";position:absolute;inset:5px;border-radius:18px;border:2px solid #c8fbff;box-shadow:0 0 3px #41f0ff,0 0 10px #41f0ff,inset 0 0 3px #41f0ff,inset 0 0 12px rgb(65 240 255 / .45);animation:nflick 7s infinite}
+.nframe::after{content:"";position:absolute;inset:11px;border-radius:13px;border:1.5px solid #ffd0f2;box-shadow:0 0 3px #ff5fd2,0 0 9px #ff5fd2,inset 0 0 6px rgb(255 95 210 / .35);animation:nbreath 3.6s ease-in-out infinite}
+@keyframes nflick{0%,17%,21%,61%,63%,100%{opacity:1}19%,62%{opacity:.45}}
+@keyframes nbreath{50%{opacity:.55}}
+.nframe i{position:absolute;width:26px;height:26px;display:grid;place-items:center}
+.nframe i::after{content:"✦";font-size:22px;font-style:normal;color:#f0feff;text-shadow:0 0 3px #41f0ff,0 0 8px #41f0ff,0 0 16px #ff5fd2;animation:nbreath 2.4s ease-in-out infinite}
+.nframe i:nth-child(1){left:0;top:0}.nframe i:nth-child(2){right:0;top:0}.nframe i:nth-child(3){left:0;bottom:0}.nframe i:nth-child(4){right:0;bottom:0}
+.nframe i:nth-child(2n)::after{animation-delay:-1.2s;text-shadow:0 0 3px #ff5fd2,0 0 8px #ff5fd2,0 0 16px #41f0ff}
+.nframe b{position:absolute;left:50%;bottom:0;transform:translateX(-50%);padding:4px 16px 6px;border-radius:12px 12px 0 0;background:rgb(22 12 44 / .9);border:1.5px solid #c8fbff;border-bottom:0;color:#effeff;font-size:12px;font-weight:900;letter-spacing:.12em;white-space:nowrap;text-shadow:0 0 4px #41f0ff,0 0 10px #41f0ff;box-shadow:0 0 8px rgb(65 240 255 / .5)}
+.nreward{margin-top:12px}
+.nreward.on{border:2px solid #41f0ff;background:linear-gradient(120deg,#effdff,#fdf0ff);box-shadow:0 4px 0 #2ab8d0,0 0 18px rgb(65 240 255 / .3)}
+.nreward.on .remb{filter:drop-shadow(0 0 8px rgb(65 240 255 / .55))}
+.nbar{max-width:320px;margin-top:8px}
+.nbar i{background:linear-gradient(90deg,#41f0ff,#ff5fd2)}
+#nframeBtn,#nmUse{background:linear-gradient(135deg,#2fc8ff,#b07bff 55%,#ff5fd2);box-shadow:0 4px 0 #2a7ab8}
+.ncard{box-shadow:0 8px 0 #2ab8d0,0 0 50px rgb(65 240 255 / .45),0 30px 60px -20px rgb(0 0 0 / .5)}
+.ncard::before{background:repeating-conic-gradient(rgb(65 240 255 / .25) 0 10deg,transparent 10deg 20deg,rgb(255 95 210 / .2) 20deg 30deg,transparent 30deg 40deg)}
+:root[data-theme=dark][data-game=am] .nreward.on{background:linear-gradient(120deg,#16304a,#2a2048);border-color:#41f0ff}
+@media(prefers-reduced-motion:reduce){.nframe::before,.nframe::after,.nframe i::after{animation:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="megaTint" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feFlood class="mflood" flood-color="#ff9ce0" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="t"/><feBlend in="SourceGraphic" in2="t" mode="multiply"/></filter></svg>
 <div class="maurora" aria-hidden="true"></div>
+<div class="nframe" aria-hidden="true"><i></i><i></i><i></i><i></i><b>✨ MESTRE NEON ✨</b></div>
 <div class="mframe" aria-hidden="true"><i></i><i></i><i></i><i></i><s class="t" style="animation-delay:0s"></s><s class="t" style="animation-delay:-3s"></s><s class="b" style="animation-delay:-1.5s"></s><s class="b" style="animation-delay:-4.5s"></s><s class="l" style="animation-delay:-1s"></s><s class="l" style="animation-delay:-4s"></s><s class="r" style="animation-delay:-2.5s"></s><s class="r" style="animation-delay:-5.5s"></s><b>👑 LENDA MEGA 👑</b></div>
 <div class="sframe" aria-hidden="true"><i>🐾</i><i>⭐</i><i>⭐</i><i>🐾</i><b>🏅 MESTRE DOS PETS</b></div>
 <div class="rwmodal pmodal" id="pmodal" hidden><div class="rwcard pcard" role="dialog" aria-modal="true" aria-labelledby="pm-t"><button type="button" class="pmx" id="pmClose" aria-label="Fechar">✕</button><div class="pmart"><svg id="pmSvg" viewBox="-96 -112 192 196" aria-hidden="true"></svg><div class="pmfx" id="pmFx" aria-live="polite"></div></div><h3 id="pm-t"></h3><span class="pmr" id="pm-r"></span><div class="pmtabs" id="pmTabs"></div><div class="fuse" id="pmFuse"></div></div></div>
+<div class="rwmodal" id="nmodal" hidden><div class="rwcard ncard" role="dialog" aria-modal="true" aria-labelledby="nm-t"><div class="remb" data-nemb></div><h3 id="nm-t">✨ Você é Mestre Neon!</h3><p>Todos os pets do álbum já brilham em <strong>Neon</strong>! Você ganhou o <strong>emblema Mestre Neon</strong> e uma <strong>moldura de letreiro neon</strong> exclusiva para usar no site.</p><div class="rwbtns"><button type="button" id="nmUse">✨ Usar moldura Neon</button><button type="button" id="nmClose" class="ghost">Agora não</button></div></div></div>
 <div class="rwmodal" id="mmodal" hidden><div class="rwcard mcard" role="dialog" aria-modal="true" aria-labelledby="mm-t"><div class="remb" data-memb></div><h3 id="mm-t">👑 Você é uma LENDA MEGA!</h3><p>Todos os pets do álbum viraram <strong>MEGA</strong>! Isso é para pouquíssimos. De presente você ganhou uma <strong>moldura holográfica exclusiva</strong> e o site inteiro com um <strong>visual Mega</strong>, só para você.</p><div class="rwbtns"><button type="button" id="mmUse">👑 Ativar tudo</button><button type="button" id="mmClose" class="ghost">Agora não</button></div></div></div>
 <div class="rwmodal" id="rwmodal" hidden><div class="rwcard" role="dialog" aria-modal="true" aria-labelledby="rwm-t"><div class="remb" data-emb></div><h3 id="rwm-t">Parabéns, Mestre dos Pets!</h3><p>Você chocou todos os pets e completou o álbum! Ganhou o <strong>emblema Mestre dos Pets</strong> e uma <strong>moldura exclusiva</strong> para usar no site.</p><div class="fprev" aria-hidden="true"><span>sua moldura</span></div><div class="rwbtns"><button type="button" id="rwUse"><svg class="fico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#fff"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#ffd36b" stroke-width="3.4"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#ff6fa8" stroke-width="3.4" stroke-dasharray="6 6"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#7fd4ff" stroke-width="3.4" stroke-dasharray="6 18" stroke-dashoffset="-12"/><g fill="#9b4dff"><ellipse cx="16" cy="18.6" rx="3.6" ry="3"/><circle cx="12" cy="14.6" r="1.6"/><circle cx="14.6" cy="12.4" r="1.6"/><circle cx="17.4" cy="12.4" r="1.6"/><circle cx="20" cy="14.6" r="1.6"/></g></svg>Usar moldura</button><button type="button" id="rwClose" class="ghost">Agora não</button></div></div></div>
 <div class="snow" aria-hidden="true"></div><div class="xlights" aria-hidden="true"></div>
@@ -1241,6 +1266,7 @@ svg.vmega .petbob{filter:url(#megaTint)}
     <p class="fusetip">💡 Clique num pet para ver e fundir: <b>4 iguais = 1 Neon ✨</b> · <b>4 Neons = 1 Mega 🌈</b></p>
     <ul class="colgrid" id="colgrid"></ul>
     <div class="reward" id="reward"><div class="remb" data-emb></div><div class="rtxt"><b id="rw-t">🎁 Recompensa secreta</b><p id="rw-p">Complete os 18 pets para ganhar o emblema <strong>Mestre dos Pets</strong> e uma moldura exclusiva para usar no site!</p></div><button type="button" id="frameBtn" hidden><svg class="fico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#fff"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#ffd36b" stroke-width="3.4"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#ff6fa8" stroke-width="3.4" stroke-dasharray="6 6"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#7fd4ff" stroke-width="3.4" stroke-dasharray="6 18" stroke-dashoffset="-12"/><g fill="#9b4dff"><ellipse cx="16" cy="18.6" rx="3.6" ry="3"/><circle cx="12" cy="14.6" r="1.6"/><circle cx="14.6" cy="12.4" r="1.6"/><circle cx="17.4" cy="12.4" r="1.6"/><circle cx="20" cy="14.6" r="1.6"/></g></svg>Usar moldura</button></div>
+    <div class="reward nreward" id="nreward"><div class="remb" data-nemb></div><div class="rtxt"><b id="nrw-t">✨ Desafio Neon</b><p id="nrw-p"></p><span class="fbar nbar"><i id="nrw-bar"></i></span></div><button type="button" id="nframeBtn" hidden></button></div>
     <div class="reward mreward" id="mreward"><div class="remb" data-memb></div><div class="rtxt"><b id="mrw-t">👑 Desafio Supremo</b><p id="mrw-p"></p><span class="fbar mbar"><i id="mrw-bar"></i></span></div><div class="mbtns"><button type="button" id="mframeBtn" hidden></button><button type="button" id="mlookBtn" class="mlook" hidden></button></div></div>
   </div>
 </section>
@@ -1674,15 +1700,25 @@ const ANJO='<svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" aria
   const C6=['#ff5fd2','#ffe14a','#7dff6a','#41f0ff','#b07bff','#ff8a3d'];
   const MEMB=`<svg viewBox="-62 -66 124 140" aria-hidden="true"><path d="M-26 22l-16 46 17-7 10 14 9-42z" fill="#41c8ff" stroke="#1f6fc0" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 22l16 46-17-7-10 14-9-42z" fill="#ff5fd2" stroke="#c22a63" stroke-width="2.5" stroke-linejoin="round"/><polygon points="${burst}" fill="#ffd36b" stroke="#e09a00" stroke-width="2" stroke-linejoin="round" transform="scale(1.06)"/>${C6.map((c,i)=>`<circle r="42" fill="none" stroke="${c}" stroke-width="9" stroke-dasharray="44 219.9" stroke-dashoffset="${-i*44}" transform="rotate(-90)"/>`).join('')}<circle r="36" fill="#2a1650" stroke="#fff" stroke-width="3"/><circle cx="-18" cy="-18" r="1.6" fill="#fff"/><circle cx="20" cy="-14" r="1.2" fill="#fff"/><circle cx="-22" cy="16" r="1.2" fill="#fff"/><circle cx="18" cy="20" r="1.6" fill="#fff"/><path d="M-22 10l-4-24 13 11 13-19 13 19 13-11-4 24z" fill="#ffd36b" stroke="#e09a00" stroke-width="2.5" stroke-linejoin="round"/><rect x="-23" y="9" width="46" height="8" rx="2.5" fill="#ffc83d" stroke="#e09a00" stroke-width="2"/><circle cx="-26" cy="-14" r="3.6" fill="#fff6c8" stroke="#e09a00" stroke-width="1.5"/><circle cx="0" cy="-22" r="3.6" fill="#fff6c8" stroke="#e09a00" stroke-width="1.5"/><circle cx="26" cy="-14" r="3.6" fill="#fff6c8" stroke="#e09a00" stroke-width="1.5"/><circle cx="0" cy="-2" r="4.5" fill="#ff5fd2" stroke="#fff" stroke-width="1.5"/><circle cx="-13" cy="3" r="3" fill="#41f0ff" stroke="#fff" stroke-width="1.2"/><circle cx="13" cy="3" r="3" fill="#7dff6a" stroke="#fff" stroke-width="1.2"/><path d="M0 -64l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#fff" stroke="#b07bff" stroke-width="2" stroke-linejoin="round"/><path d="M-50 30h100l-7 9 7 9h-100l7-9z" fill="#7a2cff" stroke="#4f1fa8" stroke-width="2.5" stroke-linejoin="round"/><text x="0" y="43" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" textLength="76" lengthAdjust="spacingAndGlyphs" font-family="inherit">LENDA MEGA</text></svg>`;
   document.querySelectorAll('[data-memb]').forEach(e=>e.insertAdjacentHTML('afterbegin',MEMB));
+  /* desafio neon: todos os pets em Neon (ou Mega) = moldura de letreiro neon */
+  const glow=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w*3}" opacity=".28" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w*.55}" opacity=".8" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const circ=r=>`M${r} 0A${r} ${r} 0 1 1 ${-r} 0A${r} ${r} 0 1 1 ${r} 0`;
+  const NEMB=`<svg viewBox="-62 -66 124 140" aria-hidden="true"><path d="M-26 22l-16 46 17-7 10 14 9-42z" fill="#1d1240" stroke="#41f0ff" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 22l16 46-17-7-10 14-9-42z" fill="#1d1240" stroke="#ff5fd2" stroke-width="2.5" stroke-linejoin="round"/><circle r="47" fill="#1a0f33" stroke="#3a2a6a" stroke-width="3"/>${glow(circ(39),'#41f0ff',2.6)}${glow(circ(31),'#b07bff',1.4)}<g>${glow('M-12 14c0-10 6-16 12-16s12 6 12 16c0 6-6 8-12 6-6 2-12 0-12-6z','#ff5fd2',2.2)}${glow('M-21 -4a5 6.5 0 1 0 .1 0M-8 -15a5 7 0 1 0 .1 0M8 -15a5 7 0 1 0 .1 0M21 -4a5 6.5 0 1 0 .1 0','#ff5fd2',2)}</g>${glow('M0 -64l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z','#7dff6a',1.8)}<path d="M-50 30h100l-7 9 7 9h-100l7-9z" fill="#1a0f33" stroke="#41f0ff" stroke-width="2.2" stroke-linejoin="round"/><text x="0" y="43" text-anchor="middle" font-size="11" font-weight="900" fill="#e8feff" textLength="80" lengthAdjust="spacingAndGlyphs" font-family="inherit" style="paint-order:stroke" stroke="#41f0ff" stroke-width=".6">MESTRE NEON</text></svg>`;
+  document.querySelectorAll('[data-nemb]').forEach(e=>e.insertAdjacentHTML('afterbegin',NEMB));
+  const neonN=()=>PETS.filter(p=>col[p.n]&&(col[p.n].n>0||col[p.n].m>0)).length;
+  const neonDone=()=>neonN()===PETS.length;
+  const nfb=document.getElementById('nframeBtn'),nmd=document.getElementById('nmodal');
+  let nback=null;const closeNM=()=>{nmd.hidden=true;if(nback)nback.focus();};
   const megaN=()=>PETS.filter(p=>col[p.n]&&col[p.n].m>0).length;
   const megaDone=()=>megaN()===PETS.length;
   const mfb=document.getElementById('mframeBtn'),mlb=document.getElementById('mlookBtn'),mmd=document.getElementById('mmodal');
   let mlook='on';try{mlook=localStorage.getItem('am-megalook')||'on'}catch(e){}
   function applyFrame(){
-    const ok=done(),mg=megaDone();
-    const f=frame==='mega'?(mg?'mega':'off'):(frame==='on'&&ok?'on':'off');
+    const ok=done(),mg=megaDone(),ng=neonDone();
+    const f=frame==='mega'?(mg?'mega':'off'):frame==='neon'?(ng?'neon':'off'):(frame==='on'&&ok?'on':'off');
     const R=document.documentElement;R.dataset.frame=f;R.dataset.mega=mg&&mlook!=='off'?'on':'off';
     fb.innerHTML=f==='on'?FX+'Tirar moldura':FI+'Usar moldura';
+    nfb.innerHTML=f==='neon'?'✖️ Tirar moldura Neon':'✨ Usar moldura Neon';
     mfb.innerHTML=f==='mega'?'✖️ Tirar moldura Mega':'👑 Usar moldura Mega';
     mlb.innerHTML=mlook!=='off'?'🌈 Visual Mega: ligado':'🌈 Visual Mega: desligado';mlb.setAttribute('aria-pressed',String(mlook!=='off'));
     nb.setAttribute('aria-pressed',String(f!=='off'));
@@ -1700,7 +1736,13 @@ const ANJO='<svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" aria
     document.getElementById('mrw-bar').style.width=(mc/PETS.length*100)+'%';
     document.getElementById('mrw-t').textContent=mg?'👑 Lenda Mega!':'👑 Desafio Supremo';
     document.getElementById('mrw-p').innerHTML=mg?'Você tem TODOS os pets em Mega! A moldura holográfica e o visual Mega do site são só seus.':`Transforme <strong>todos os ${PETS.length} pets em MEGA</strong> para ganhar a moldura holográfica e um visual exclusivo no site inteiro. <b>${mc}/${PETS.length} megas</b>`;
-    const nbe=nb.querySelector('svg');if(nbe&&nb.dataset.k!==String(mg)){nb.dataset.k=String(mg);nbe.outerHTML=mg?MEMB:EMB;}
+    const nc=neonN(),ng=nc===PETS.length;
+    document.getElementById('nreward').classList.toggle('on',ng);nfb.hidden=!ng;
+    document.getElementById('nrw-bar').style.width=(nc/PETS.length*100)+'%';
+    document.getElementById('nrw-t').textContent=ng?'✨ Mestre Neon!':'✨ Desafio Neon';
+    document.getElementById('nrw-p').innerHTML=ng?'Todos os seus pets brilham em Neon! A moldura de letreiro neon é sua.':`Tenha <strong>todos os ${PETS.length} pets em Neon</strong> (ou Mega) para ganhar o emblema <strong>Mestre Neon</strong> e uma moldura de letreiro neon. <b>${nc}/${PETS.length} neons</b>`;
+    const tier=mg?'m':ng?'n':'e',nbe=nb.querySelector('svg');if(nbe&&nb.dataset.k!==tier){nb.dataset.k=tier;nbe.outerHTML=mg?MEMB:ng?NEMB:EMB;}
+    if(ng){let s=null;try{s=localStorage.getItem('am-neon')}catch(e){}if(!s){try{localStorage.setItem('am-neon','1')}catch(e){}if(!mg)setTimeout(()=>{document.getElementById('pmodal').hidden=true;nback=document.activeElement;nmd.hidden=false;document.getElementById('nmUse').focus();},1300);}}
     if(mg){let s=null;try{s=localStorage.getItem('am-mega')}catch(e){}if(!s){try{localStorage.setItem('am-mega','1')}catch(e){}setTimeout(()=>{document.getElementById('pmodal').hidden=true;mback=document.activeElement;mmd.hidden=false;document.getElementById('mmUse').focus();},1300);}}
     document.getElementById('rw-t').textContent=ok?'🏅 Mestre dos Pets!':'🎁 Recompensa secreta';
     document.getElementById('rw-p').innerHTML=ok?'Você completou o álbum! O emblema aparece no topo do site e a moldura exclusiva é sua: ligue e desligue quando quiser.':'Complete os '+PETS.length+' pets para ganhar o emblema <strong>Mestre dos Pets</strong> e uma moldura exclusiva para usar no site!';
@@ -1708,7 +1750,12 @@ const ANJO='<svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" aria
     if(ok&&fresh){let seen=null;try{seen=localStorage.getItem('am-master')}catch(e){}if(!seen){try{localStorage.setItem('am-master','1')}catch(e){}setTimeout(openM,1200);}}
   }
   fb.addEventListener('click',()=>setFrame(document.documentElement.dataset.frame==='on'?'off':'on'));
-  nb.addEventListener('click',()=>{const o=megaDone()?['off','on','mega']:['off','on'];const c=document.documentElement.dataset.frame;setFrame(o[(o.indexOf(c)+1)%o.length]);});
+  nb.addEventListener('click',()=>{const o=['off','on'].concat(neonDone()?['neon']:[],megaDone()?['mega']:[]);const c=document.documentElement.dataset.frame;setFrame(o[(o.indexOf(c)+1)%o.length]);});
+  nfb.addEventListener('click',()=>setFrame(document.documentElement.dataset.frame==='neon'?'off':'neon'));
+  document.getElementById('nmUse').addEventListener('click',()=>{setFrame('neon');closeNM();});
+  document.getElementById('nmClose').addEventListener('click',closeNM);
+  nmd.addEventListener('click',e=>{if(e.target===nmd)closeNM();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!nmd.hidden)closeNM();});
   mfb.addEventListener('click',()=>setFrame(document.documentElement.dataset.frame==='mega'?'off':'mega'));
   mlb.addEventListener('click',()=>{mlook=mlook==='off'?'on':'off';try{localStorage.setItem('am-megalook',mlook)}catch(e){}applyFrame();});
   document.getElementById('mmUse').addEventListener('click',()=>{mlook='on';try{localStorage.setItem('am-megalook','on')}catch(e){}setFrame('mega');closeMM();});
@@ -1907,6 +1954,7 @@ render();
   const hex=(h,s,l)=>{l/=100;const a=s*Math.min(l,1-l)/100,f=n=>{const k=(n+h/30)%12,c=l-a*Math.max(Math.min(k-3,9-k,1),-1);return Math.round(255*c).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)};
   const sprite=c=>{const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#ffffff');r.addColorStop(.08,'#ffffffee');r.addColorStop(.2,c+'cc');r.addColorStop(.48,c+'40');r.addColorStop(1,c+'00');g.fillStyle=r;g.fillRect(0,0,64,64);return s;};
   const GOLD=['#ffd98a','#ffb3dc','#fff0b8','#dcc6ff','#ffcfa8'].map(sprite);
+  const NEONS=['#41f0ff','#ff5fd2','#7dff6a','#b07bff'].map(c=>sprite(c));const pal=i=>mode==='neon'?NEONS[i%4]:GOLD[i%5];
   const RAIN=Array.from({length:12},(_,i)=>sprite(hex(i*30,90,76)));
   const rune=(col)=>{const S=600,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),m=S/2;
     g.translate(m,m);g.strokeStyle=col;g.fillStyle=col;g.shadowColor=col;g.shadowBlur=10;g.lineWidth=2.4;
@@ -1925,7 +1973,7 @@ render();
   const newWisp=init=>({x:rnd(0,W),y:init?rnd(0,H):H+rnd(10,60),r:rnd(1.2,mode==='mega'?3.2:2.8),vy:rnd(.1,.32),ph:rnd(0,6.28),amp:rnd(.2,.6),ci:Math.floor(rnd(0,12)),age:0,max:rnd(700,1300)});
   function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;ctx.setTransform(D,0,0,D,0,0);}
   const target=()=>Math.min(mode==='mega'?34:22,Math.round(W*H/(mode==='mega'?30000:45000)));
-  const spr=p=>mode==='mega'?RAIN[(p.ci+Math.floor(tick/40))%12]:GOLD[p.ci%5];
+  const spr=p=>mode==='mega'?RAIN[(p.ci+Math.floor(tick/40))%12]:pal(p.ci);
   function star(x,y,s,a,col){ctx.globalAlpha=a;ctx.strokeStyle=col;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x-s,y);ctx.lineTo(x+s,y);ctx.moveTo(x,y-s);ctx.lineTo(x,y+s);ctx.stroke();ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x-s*.5,y-s*.5);ctx.lineTo(x+s*.5,y+s*.5);ctx.moveTo(x+s*.5,y-s*.5);ctx.lineTo(x-s*.5,y+s*.5);ctx.stroke();}
   function frame(t){
     raf=requestAnimationFrame(frame);const dt=Math.min((t-(last||t))/16.67,3);last=t;tick+=dt;
@@ -1937,21 +1985,21 @@ render();
     for(let i=wisps.length-1;i>=0;i--){const p=wisps[i];p.age+=dt;p.y-=p.vy*dt;p.x+=Math.sin(p.ph+p.age/70)*p.amp*dt*.4;
       if(p.age>p.max||p.y<-20){wisps.splice(i,1);continue;}
       const a=Math.sin(Math.PI*p.age/p.max)*(.38+.2*Math.sin(p.age/24+p.ph));ctx.globalAlpha=Math.max(a,0);const z=p.r*7;ctx.drawImage(spr(p),p.x-z/2,p.y-z/2,z,z);}
-    if(Math.random()<(mode==='mega'?.035:.02)*dt)stars.push({x:rnd(0,W),y:rnd(0,H),s:rnd(2.5,mode==='mega'?5:4.5),age:0,max:rnd(80,140),c:mode==='mega'?hex(rnd(0,360),80,88):'#fff6d8'});
-    for(let i=stars.length-1;i>=0;i--){const p=stars[i];p.age+=dt;if(p.age>p.max){stars.splice(i,1);continue;}const a=Math.sin(Math.PI*p.age/p.max)*.7;star(p.x,p.y,p.s*a,a,p.c);ctx.globalAlpha=a*.35;ctx.drawImage(mode==='mega'?RAIN[Math.floor(p.x)%12]:GOLD[0],p.x-p.s*1.6,p.y-p.s*1.6,p.s*3.2,p.s*3.2);}
+    if(Math.random()<(mode==='mega'?.035:.02)*dt)stars.push({x:rnd(0,W),y:rnd(0,H),s:rnd(2.5,mode==='mega'?5:4.5),age:0,max:rnd(80,140),c:mode==='mega'?hex(rnd(0,360),80,88):mode==='neon'?'#d8fdff':'#fff6d8'});
+    for(let i=stars.length-1;i>=0;i--){const p=stars[i];p.age+=dt;if(p.age>p.max){stars.splice(i,1);continue;}const a=Math.sin(Math.PI*p.age/p.max)*.7;star(p.x,p.y,p.s*a,a,p.c);ctx.globalAlpha=a*.35;ctx.drawImage(mode==='mega'?RAIN[Math.floor(p.x)%12]:pal(Math.floor(p.x)),p.x-p.s*1.6,p.y-p.s*1.6,p.s*3.2,p.s*3.2);}
     if(mode==='mega'&&tick>nextShoot){nextShoot=tick+rnd(600,1100);shoots.push({x:rnd(W*.3,W*1.1),y:rnd(-20,H*.35),vx:-rnd(6,8),vy:rnd(2,3),age:0,max:rnd(60,80),ci:Math.floor(rnd(0,12))});}
     for(let i=shoots.length-1;i>=0;i--){const p=shoots[i];p.age+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.age>p.max){shoots.splice(i,1);continue;}
       const a=Math.sin(Math.PI*p.age/p.max),tx=p.x-p.vx*9,ty=p.y-p.vy*9,g=ctx.createLinearGradient(p.x,p.y,tx,ty);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');
       ctx.globalAlpha=a*.6;ctx.strokeStyle=g;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(tx,ty);ctx.stroke();ctx.drawImage(RAIN[(p.ci+Math.floor(tick/8))%12],p.x-6,p.y-6,12,12);}
     for(let i=trail.length-1;i>=0;i--){const p=trail[i];p.age+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;if(p.age>p.max){trail.splice(i,1);continue;}
-      const a=(1-p.age/p.max)*.75,z=p.s*5*a+2;ctx.globalAlpha=a;ctx.drawImage(mode==='mega'?RAIN[(p.ci+Math.floor(tick/6))%12]:GOLD[p.ci%5],p.x-z/2,p.y-z/2,z,z);if(p.st)star(p.x,p.y,p.s*1.6*a,a,'#ffffff');}
+      const a=(1-p.age/p.max)*.75,z=p.s*5*a+2;ctx.globalAlpha=a;ctx.drawImage(mode==='mega'?RAIN[(p.ci+Math.floor(tick/6))%12]:pal(p.ci),p.x-z/2,p.y-z/2,z,z);if(p.st)star(p.x,p.y,p.s*1.6*a,a,'#ffffff');}
     ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
   }
     const spawn=(x,y,n)=>{for(let i=0;i<n;i++){const a=i/n*6.28+rnd(0,.4),v=rnd(.8,1.8);trail.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:rnd(1.2,2.2),age:0,max:rnd(40,60),ci:Math.floor(rnd(0,12)),st:i%3===0});}if(trail.length>80)trail.splice(0,trail.length-80);};
     const down=e=>spawn(e.clientX,e.clientY,mode==='mega'?10:8);
   function start(){if(raf)return;size();wisps=[];stars=[];trail=[];shoots=[];tick=0;last=0;nextShoot=60;if(mode==='mega'&&!RUNES)RUNES=[rune('#ff7fd6'),rune('#6fe8ff')];cv.classList.add('on');raf=requestAnimationFrame(frame);addEventListener('pointerdown',down,{passive:true});}
   function stop(){cancelAnimationFrame(raf);raf=0;ctx.clearRect(0,0,W,H);cv.classList.remove('on');removeEventListener('pointerdown',down);}
-  function sync(){const m=R.dataset.frame==='mega'?'mega':R.dataset.frame==='on'?'on':'off';const ch=m!==mode;mode=m;if(m==='off'||rm.matches||document.hidden){stop();return;}if(ch){stop();}start();}
+  function sync(){const m=['mega','neon','on'].includes(R.dataset.frame)?R.dataset.frame:'off';const ch=m!==mode;mode=m;if(m==='off'||rm.matches||document.hidden){stop();return;}if(ch){stop();}start();}
   new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['data-frame']});
   document.addEventListener('visibilitychange',sync);rm.addEventListener?.('change',sync);
   addEventListener('resize',()=>{if(raf)size();});
