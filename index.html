@@ -440,6 +440,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-bet
 @media(max-width:560px){.games button{padding:0 12px;font-size:13px}}
 
 .gsep{width:1px;margin:6px 2px;background:var(--line)}
+:root:not([data-game=am]) .games button{color:#f6ecff}
 .games .themebtn{width:38px;padding:0;font-size:17px}
 .games .themebtn:hover{transform:rotate(-15deg)}
 :root[data-theme=light]:not([data-game=am]){color-scheme:light;--bg:#f6eef9;--bg2:#ece2f4;--card:#fff;--glass:rgb(255 255 255 / .8);--tint:#f6eef9;--ink:#2a1838;--soft:#66557a;--rose:#d9567f;--lav:#7c5cd6;--gold:#b07d12;--line:rgb(120 80 150 / .22);--glow:rgb(217 86 127 / .3)}
@@ -706,10 +707,57 @@ svg.vmega .petbob{filter:url(#megaTint)}
 :root[data-theme=dark] .frow,:root[data-theme=dark] .pmtabs button,:root[data-theme=dark] .pmx{background:#2a2048;border-color:#4e3b78;color:#f6ecff}
 :root[data-theme=dark] .pmtabs button[aria-pressed=true]{background:#4a2f7a;border-color:#b07bff}
 @media(prefers-reduced-motion:reduce){svg.vneon{animation:none;filter:drop-shadow(0 0 6px var(--nc))}svg.vmega{animation-duration:12s}}
+
+/* LENDA MEGA: moldura holográfica + visual do site (só pra quem tem todos os megas) */
+@property --ma{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes mrot{to{--ma:360deg}}
+[data-memb] svg{animation:mhue 5s linear infinite}
+@keyframes mhue{to{filter:hue-rotate(360deg)}}
+.mframe{display:none;position:fixed;inset:0;z-index:81;pointer-events:none}
+:root[data-frame=mega] .mframe{display:block}
+.mframe::before{content:"";position:absolute;inset:0;padding:11px;background:conic-gradient(from var(--ma),#ff5fd2,#ffe14a,#7dff6a,#41f0ff,#b07bff,#ff5fd2);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:mrot 4s linear infinite}
+.mframe::after{content:"";position:absolute;inset:11px;border-radius:20px;box-shadow:inset 0 0 0 2px rgb(255 255 255 / .95),inset 0 0 28px rgb(255 95 210 / .5),inset 0 0 70px rgb(65 240 255 / .3)}
+.mframe i{position:absolute;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#2a1650 52%,transparent 54%),conic-gradient(from var(--ma),#ff5fd2,#ffe14a,#7dff6a,#41f0ff,#b07bff,#ff5fd2);animation:mrot 3s linear infinite;box-shadow:0 0 18px rgb(255 95 210 / .6);display:grid;place-items:center}
+.mframe i::after{content:"👑";font-size:24px;font-style:normal;filter:drop-shadow(0 0 6px #ffe14a)}
+.mframe i:nth-child(1){left:-8px;top:-8px}.mframe i:nth-child(2){right:-8px;top:-8px}.mframe i:nth-child(3){left:-8px;bottom:-8px}.mframe i:nth-child(4){right:-8px;bottom:-8px}
+.mframe s{position:absolute;width:16px;height:16px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 4px #fff);animation:mrunx 6s linear infinite}
+.mframe s.t{top:-2px}.mframe s.b{bottom:-2px}
+.mframe s.l,.mframe s.r{animation-name:mruny}.mframe s.l{left:-2px}.mframe s.r{right:-2px}
+@keyframes mrunx{from{left:3%;transform:rotate(0)}to{left:95%;transform:rotate(360deg)}}
+@keyframes mruny{from{top:4%;transform:rotate(0)}to{top:94%;transform:rotate(360deg)}}
+.mframe b{position:absolute;left:50%;bottom:0;transform:translateX(-50%);padding:5px 20px 7px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,#ff5fd2,#ffb800,#41c8ff,#b07bff,#ff5fd2) 0 0/300% 100%;animation:frmv 4s linear infinite;color:#fff;font-size:13px;font-weight:900;letter-spacing:.08em;white-space:nowrap;text-shadow:0 1px 3px rgb(0 0 0 / .35);box-shadow:0 -4px 18px rgb(255 95 210 / .55)}
+.maurora{display:none;position:fixed;inset:-20%;z-index:79;pointer-events:none;mix-blend-mode:soft-light;opacity:.42;background:radial-gradient(38% 30% at 20% 30%,#ff5fd2,transparent 70%),radial-gradient(34% 30% at 80% 22%,#41f0ff,transparent 70%),radial-gradient(40% 34% at 62% 80%,#ffe14a,transparent 70%),radial-gradient(30% 30% at 25% 85%,#7dff6a,transparent 70%),radial-gradient(28% 26% at 50% 50%,#b07bff,transparent 70%);animation:aur 16s ease-in-out infinite alternate}
+@keyframes aur{50%{transform:translate(5%,-4%) rotate(10deg) scale(1.08)}to{transform:translate(-4%,3%) rotate(-8deg) scale(1.12)}}
+:root[data-mega=on] .maurora{display:block}
+:root[data-mega=on] .sechead h2,:root[data-mega=on] .how h2,:root[data-mega=on] .colhead h2{background:linear-gradient(90deg,#ff5fd2,#ffb800,#41c8ff,#b07bff,#ff5fd2) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:frmv 5s linear infinite}
+:root[data-mega=on] .games{box-shadow:0 0 0 2px rgb(255 255 255 / .7),0 0 24px #ff5fd2;animation:mglow 3s ease-in-out infinite alternate}
+@keyframes mglow{to{box-shadow:0 0 0 2px rgb(255 255 255 / .7),0 0 24px #41f0ff}}
+:root[data-mega=on] .altar,:root[data-mega=on] .colbox{box-shadow:0 0 0 3px rgb(255 255 255 / .65),0 0 46px -8px #ff5fd2,0 0 70px -12px #41f0ff}
+:root[data-mega=on] .colgrid li.got{box-shadow:0 4px 0 var(--rc),0 0 18px rgb(255 95 210 / .45)}
+:root[data-mega=on] .colbar i{background:linear-gradient(90deg,#ff5fd2,#ffe14a,#41f0ff,#b07bff,#ff5fd2) 0 0/300% 100%;animation:frmv 3s linear infinite}
+.mreward{margin-top:12px}
+.mreward .remb::after{content:"🔒"}
+.mreward.on{border:3px solid transparent;background:linear-gradient(120deg,#fff4fb,#f4f0ff,#ecfbff) padding-box,conic-gradient(from var(--ma),#ff5fd2,#ffe14a,#7dff6a,#41f0ff,#b07bff,#ff5fd2) border-box;animation:mrot 4s linear infinite;box-shadow:0 4px 0 #b07bff,0 0 24px rgb(255 95 210 / .35)}
+.mbar{max-width:320px;margin-top:8px}
+.mbar i{background:linear-gradient(90deg,#ff5fd2,#ffe14a,#41f0ff,#b07bff)}
+.mbtns{display:flex;flex-direction:column;gap:8px}
+.mbtns button[hidden]{display:none}
+.mreward #mframeBtn{background:linear-gradient(135deg,#b07bff,#ff5fd2 50%,#ffb800);box-shadow:0 4px 0 #7a3fd0}
+.mreward .mlook{background:linear-gradient(135deg,#41c8ff,#7dd87a);box-shadow:0 4px 0 #2a8ab8}
+.mreward .mlook[aria-pressed=false]{background:#d9cfe6;box-shadow:0 4px 0 #c3b6d4;color:#5a3d8a}
+.mcard{box-shadow:0 8px 0 #b07bff,0 0 60px rgb(255 95 210 / .55),0 30px 60px -20px rgb(0 0 0 / .5)}
+.mcard::before{background:repeating-conic-gradient(rgb(255 95 210 / .3) 0 10deg,rgb(65 240 255 / .25) 10deg 20deg,transparent 20deg 30deg)}
+#mmUse{background:linear-gradient(135deg,#b07bff,#ff5fd2 50%,#ffb800);box-shadow:0 4px 0 #7a3fd0}
+:root[data-theme=dark][data-game=am] .mreward.on{background:linear-gradient(120deg,#3a2a5e,#2a2048) padding-box,conic-gradient(from var(--ma),#ff5fd2,#ffe14a,#7dff6a,#41f0ff,#b07bff,#ff5fd2) border-box}
+@media(max-width:560px){.mbtns{width:100%}.mbar{margin:8px auto 0}.mframe i{width:46px;height:46px}.mframe i::after{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.mframe::before,.mframe i,.mframe s,.maurora,[data-memb] svg,.mreward.on{animation:none}.mframe s{display:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="megaTint" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feFlood class="mflood" flood-color="#ff9ce0" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="t"/><feBlend in="SourceGraphic" in2="t" mode="multiply"/></filter></svg>
+<div class="maurora" aria-hidden="true"></div>
+<div class="mframe" aria-hidden="true"><i></i><i></i><i></i><i></i><s class="t" style="animation-delay:0s"></s><s class="t" style="animation-delay:-3s"></s><s class="b" style="animation-delay:-1.5s"></s><s class="b" style="animation-delay:-4.5s"></s><s class="l" style="animation-delay:-1s"></s><s class="l" style="animation-delay:-4s"></s><s class="r" style="animation-delay:-2.5s"></s><s class="r" style="animation-delay:-5.5s"></s><b>👑 LENDA MEGA 👑</b></div>
 <div class="sframe" aria-hidden="true"><i>🐾</i><i>⭐</i><i>⭐</i><i>🐾</i><b>🏅 MESTRE DOS PETS</b></div>
 <div class="rwmodal pmodal" id="pmodal" hidden><div class="rwcard pcard" role="dialog" aria-modal="true" aria-labelledby="pm-t"><button type="button" class="pmx" id="pmClose" aria-label="Fechar">✕</button><div class="pmart"><svg id="pmSvg" viewBox="-96 -112 192 196" aria-hidden="true"></svg><div class="pmfx" id="pmFx" aria-live="polite"></div></div><h3 id="pm-t"></h3><span class="pmr" id="pm-r"></span><div class="pmtabs" id="pmTabs"></div><div class="fuse" id="pmFuse"></div></div></div>
+<div class="rwmodal" id="mmodal" hidden><div class="rwcard mcard" role="dialog" aria-modal="true" aria-labelledby="mm-t"><div class="remb" data-memb></div><h3 id="mm-t">👑 Você é uma LENDA MEGA!</h3><p>Todos os pets do álbum viraram <strong>MEGA</strong>! Isso é para pouquíssimos. De presente você ganhou uma <strong>moldura holográfica exclusiva</strong> e o site inteiro com um <strong>visual Mega</strong>, só para você.</p><div class="rwbtns"><button type="button" id="mmUse">👑 Ativar tudo</button><button type="button" id="mmClose" class="ghost">Agora não</button></div></div></div>
 <div class="rwmodal" id="rwmodal" hidden><div class="rwcard" role="dialog" aria-modal="true" aria-labelledby="rwm-t"><div class="remb" data-emb></div><h3 id="rwm-t">Parabéns, Mestre dos Pets!</h3><p>Você chocou todos os pets e completou o álbum! Ganhou o <strong>emblema Mestre dos Pets</strong> e uma <strong>moldura exclusiva</strong> para usar no site.</p><div class="fprev" aria-hidden="true"><span>sua moldura</span></div><div class="rwbtns"><button type="button" id="rwUse"><svg class="fico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#fff"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#ffd36b" stroke-width="3.4"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#ff6fa8" stroke-width="3.4" stroke-dasharray="6 6"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#7fd4ff" stroke-width="3.4" stroke-dasharray="6 18" stroke-dashoffset="-12"/><g fill="#9b4dff"><ellipse cx="16" cy="18.6" rx="3.6" ry="3"/><circle cx="12" cy="14.6" r="1.6"/><circle cx="14.6" cy="12.4" r="1.6"/><circle cx="17.4" cy="12.4" r="1.6"/><circle cx="20" cy="14.6" r="1.6"/></g></svg>Usar moldura</button><button type="button" id="rwClose" class="ghost">Agora não</button></div></div></div>
 <div class="snow" aria-hidden="true"></div><div class="xlights" aria-hidden="true"></div>
 <nav class="games" aria-label="Escolha o jogo"><button type="button" data-game="ftf" aria-pressed="true">🔨 Flee the Facility</button><button type="button" data-game="am" aria-pressed="false">🐾 Adopt Me</button><button type="button" class="navbadge" id="navBadge" hidden data-emb aria-pressed="false" aria-label="Emblema Mestre dos Pets: ligar ou desligar a moldura" title="Mestre dos Pets · ligar/desligar moldura"></button><span class="gsep" aria-hidden="true"></span><button type="button" id="themeBtn" class="themebtn" aria-label="Mudar para tema claro" title="Mudar para tema claro">☀️</button></nav>
@@ -1184,6 +1232,7 @@ svg.vmega .petbob{filter:url(#megaTint)}
     <p class="fusetip">💡 Clique num pet para ver e fundir: <b>4 iguais = 1 Neon ✨</b> · <b>4 Neons = 1 Mega 🌈</b></p>
     <ul class="colgrid" id="colgrid"></ul>
     <div class="reward" id="reward"><div class="remb" data-emb></div><div class="rtxt"><b id="rw-t">🎁 Recompensa secreta</b><p id="rw-p">Complete os 18 pets para ganhar o emblema <strong>Mestre dos Pets</strong> e uma moldura exclusiva para usar no site!</p></div><button type="button" id="frameBtn" hidden><svg class="fico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#fff"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#ffd36b" stroke-width="3.4"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#ff6fa8" stroke-width="3.4" stroke-dasharray="6 6"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#7fd4ff" stroke-width="3.4" stroke-dasharray="6 18" stroke-dashoffset="-12"/><g fill="#9b4dff"><ellipse cx="16" cy="18.6" rx="3.6" ry="3"/><circle cx="12" cy="14.6" r="1.6"/><circle cx="14.6" cy="12.4" r="1.6"/><circle cx="17.4" cy="12.4" r="1.6"/><circle cx="20" cy="14.6" r="1.6"/></g></svg>Usar moldura</button></div>
+    <div class="reward mreward" id="mreward"><div class="remb" data-memb></div><div class="rtxt"><b id="mrw-t">👑 Desafio Supremo</b><p id="mrw-p"></p><span class="fbar mbar"><i id="mrw-bar"></i></span></div><div class="mbtns"><button type="button" id="mframeBtn" hidden></button><button type="button" id="mlookBtn" class="mlook" hidden></button></div></div>
   </div>
 </section>
 
@@ -1612,20 +1661,51 @@ const ANJO='<svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" aria
   let frame='off';try{frame=localStorage.getItem('am-frame')||'off'}catch(e){}
   const done=()=>PETS.every(p=>col[p.n]);
   const FI='<svg class="fico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#fff"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#ffd36b" stroke-width="3.4"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#ff6fa8" stroke-width="3.4" stroke-dasharray="6 6"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#7fd4ff" stroke-width="3.4" stroke-dasharray="6 18" stroke-dashoffset="-12"/><g fill="#9b4dff"><ellipse cx="16" cy="18.6" rx="3.6" ry="3"/><circle cx="12" cy="14.6" r="1.6"/><circle cx="14.6" cy="12.4" r="1.6"/><circle cx="17.4" cy="12.4" r="1.6"/><circle cx="20" cy="14.6" r="1.6"/></g></svg>',FX='<svg class="fico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#fff"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#ffd36b" stroke-width="3.4"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#ff6fa8" stroke-width="3.4" stroke-dasharray="6 6"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#7fd4ff" stroke-width="3.4" stroke-dasharray="6 18" stroke-dashoffset="-12"/><g fill="#9b4dff"><ellipse cx="16" cy="18.6" rx="3.6" ry="3"/><circle cx="12" cy="14.6" r="1.6"/><circle cx="14.6" cy="12.4" r="1.6"/><circle cx="17.4" cy="12.4" r="1.6"/><circle cx="20" cy="14.6" r="1.6"/></g><path d="M7 25L25 7" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M7 25L25 7" stroke="#e0218a" stroke-width="3" stroke-linecap="round"/></svg>';
-  function applyFrame(){const on=done()&&frame==='on';document.documentElement.dataset.frame=on?'on':'off';fb.innerHTML=on?FX+'Tirar moldura':FI+'Usar moldura';nb.setAttribute('aria-pressed',String(on));}
+  /* desafio supremo: todos os pets em MEGA = moldura holográfica + visual Mega no site */
+  const C6=['#ff5fd2','#ffe14a','#7dff6a','#41f0ff','#b07bff','#ff8a3d'];
+  const MEMB=`<svg viewBox="-62 -66 124 140" aria-hidden="true"><path d="M-26 22l-16 46 17-7 10 14 9-42z" fill="#41c8ff" stroke="#1f6fc0" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 22l16 46-17-7-10 14-9-42z" fill="#ff5fd2" stroke="#c22a63" stroke-width="2.5" stroke-linejoin="round"/><polygon points="${burst}" fill="#ffd36b" stroke="#e09a00" stroke-width="2" stroke-linejoin="round" transform="scale(1.06)"/>${C6.map((c,i)=>`<circle r="42" fill="none" stroke="${c}" stroke-width="9" stroke-dasharray="44 219.9" stroke-dashoffset="${-i*44}" transform="rotate(-90)"/>`).join('')}<circle r="36" fill="#2a1650" stroke="#fff" stroke-width="3"/><circle cx="-18" cy="-18" r="1.6" fill="#fff"/><circle cx="20" cy="-14" r="1.2" fill="#fff"/><circle cx="-22" cy="16" r="1.2" fill="#fff"/><circle cx="18" cy="20" r="1.6" fill="#fff"/><path d="M-22 10l-4-24 13 11 13-19 13 19 13-11-4 24z" fill="#ffd36b" stroke="#e09a00" stroke-width="2.5" stroke-linejoin="round"/><rect x="-23" y="9" width="46" height="8" rx="2.5" fill="#ffc83d" stroke="#e09a00" stroke-width="2"/><circle cx="-26" cy="-14" r="3.6" fill="#fff6c8" stroke="#e09a00" stroke-width="1.5"/><circle cx="0" cy="-22" r="3.6" fill="#fff6c8" stroke="#e09a00" stroke-width="1.5"/><circle cx="26" cy="-14" r="3.6" fill="#fff6c8" stroke="#e09a00" stroke-width="1.5"/><circle cx="0" cy="-2" r="4.5" fill="#ff5fd2" stroke="#fff" stroke-width="1.5"/><circle cx="-13" cy="3" r="3" fill="#41f0ff" stroke="#fff" stroke-width="1.2"/><circle cx="13" cy="3" r="3" fill="#7dff6a" stroke="#fff" stroke-width="1.2"/><path d="M0 -64l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#fff" stroke="#b07bff" stroke-width="2" stroke-linejoin="round"/><path d="M-50 30h100l-7 9 7 9h-100l7-9z" fill="#7a2cff" stroke="#4f1fa8" stroke-width="2.5" stroke-linejoin="round"/><text x="0" y="43" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" textLength="76" lengthAdjust="spacingAndGlyphs" font-family="inherit">LENDA MEGA</text></svg>`;
+  document.querySelectorAll('[data-memb]').forEach(e=>e.insertAdjacentHTML('afterbegin',MEMB));
+  const megaN=()=>PETS.filter(p=>col[p.n]&&col[p.n].m>0).length;
+  const megaDone=()=>megaN()===PETS.length;
+  const mfb=document.getElementById('mframeBtn'),mlb=document.getElementById('mlookBtn'),mmd=document.getElementById('mmodal');
+  let mlook='on';try{mlook=localStorage.getItem('am-megalook')||'on'}catch(e){}
+  function applyFrame(){
+    const ok=done(),mg=megaDone();
+    const f=frame==='mega'?(mg?'mega':'off'):(frame==='on'&&ok?'on':'off');
+    const R=document.documentElement;R.dataset.frame=f;R.dataset.mega=mg&&mlook!=='off'?'on':'off';
+    fb.innerHTML=f==='on'?FX+'Tirar moldura':FI+'Usar moldura';
+    mfb.innerHTML=f==='mega'?'✖️ Tirar moldura Mega':'👑 Usar moldura Mega';
+    mlb.innerHTML=mlook!=='off'?'🌈 Visual Mega: ligado':'🌈 Visual Mega: desligado';mlb.setAttribute('aria-pressed',String(mlook!=='off'));
+    nb.setAttribute('aria-pressed',String(f!=='off'));
+  }
   const setFrame=v=>{frame=v;try{localStorage.setItem('am-frame',v)}catch(e){}applyFrame();};
   let back=null;
   const closeM=()=>{md.hidden=true;if(back)back.focus();};
   const openM=()=>{back=document.activeElement;md.hidden=false;document.getElementById('rwUse').focus();};
+  let mback=null;
+  const closeMM=()=>{mmd.hidden=true;if(mback)mback.focus();};
   function reward(fresh){
     const ok=done();rw.classList.toggle('on',ok);fb.hidden=!ok;nb.hidden=!ok;
+    const mc=megaN(),mg=mc===PETS.length,mr=document.getElementById('mreward');
+    mr.classList.toggle('on',mg);mfb.hidden=mlb.hidden=!mg;
+    document.getElementById('mrw-bar').style.width=(mc/PETS.length*100)+'%';
+    document.getElementById('mrw-t').textContent=mg?'👑 Lenda Mega!':'👑 Desafio Supremo';
+    document.getElementById('mrw-p').innerHTML=mg?'Você tem TODOS os pets em Mega! A moldura holográfica e o visual Mega do site são só seus.':`Transforme <strong>todos os ${PETS.length} pets em MEGA</strong> para ganhar a moldura holográfica e um visual exclusivo no site inteiro. <b>${mc}/${PETS.length} megas</b>`;
+    const nbe=nb.querySelector('svg');if(nbe&&nb.dataset.k!==String(mg)){nb.dataset.k=String(mg);nbe.outerHTML=mg?MEMB:EMB;}
+    if(mg){let s=null;try{s=localStorage.getItem('am-mega')}catch(e){}if(!s){try{localStorage.setItem('am-mega','1')}catch(e){}setTimeout(()=>{document.getElementById('pmodal').hidden=true;mback=document.activeElement;mmd.hidden=false;document.getElementById('mmUse').focus();},1300);}}
     document.getElementById('rw-t').textContent=ok?'🏅 Mestre dos Pets!':'🎁 Recompensa secreta';
     document.getElementById('rw-p').innerHTML=ok?'Você completou o álbum! O emblema aparece no topo do site e a moldura exclusiva é sua: ligue e desligue quando quiser.':'Complete os '+PETS.length+' pets para ganhar o emblema <strong>Mestre dos Pets</strong> e uma moldura exclusiva para usar no site!';
     applyFrame();
     if(ok&&fresh){let seen=null;try{seen=localStorage.getItem('am-master')}catch(e){}if(!seen){try{localStorage.setItem('am-master','1')}catch(e){}setTimeout(openM,1200);}}
   }
-  fb.addEventListener('click',()=>setFrame(frame==='on'?'off':'on'));
-  nb.addEventListener('click',()=>setFrame(frame==='on'?'off':'on'));
+  fb.addEventListener('click',()=>setFrame(document.documentElement.dataset.frame==='on'?'off':'on'));
+  nb.addEventListener('click',()=>{const o=megaDone()?['off','on','mega']:['off','on'];const c=document.documentElement.dataset.frame;setFrame(o[(o.indexOf(c)+1)%o.length]);});
+  mfb.addEventListener('click',()=>setFrame(document.documentElement.dataset.frame==='mega'?'off':'mega'));
+  mlb.addEventListener('click',()=>{mlook=mlook==='off'?'on':'off';try{localStorage.setItem('am-megalook',mlook)}catch(e){}applyFrame();});
+  document.getElementById('mmUse').addEventListener('click',()=>{mlook='on';try{localStorage.setItem('am-megalook','on')}catch(e){}setFrame('mega');closeMM();});
+  document.getElementById('mmClose').addEventListener('click',closeMM);
+  mmd.addEventListener('click',e=>{if(e.target===mmd)closeMM();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!mmd.hidden)closeMM();});
   document.getElementById('rwUse').addEventListener('click',()=>{setFrame('on');closeM();});
   document.getElementById('rwClose').addEventListener('click',closeM);
   md.addEventListener('click',e=>{if(e.target===md)closeM();});
