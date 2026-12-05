@@ -496,6 +496,95 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-bet
 :root:not([data-game=am]) .sechead::after{background:linear-gradient(90deg,rgb(232 57 77 / .6),rgb(47 158 90 / .5),transparent)}
 :root:not([data-game=am]) .steps .num{border-color:#e8394d;color:#ff6b7c;background:rgb(232 57 77 / .1);box-shadow:0 0 16px -4px rgb(232 57 77 / .6)}
 @media(prefers-reduced-motion:reduce){.snow{display:none}.xlights span::after{animation:none}}
+
+/* ---------- adopt me 2.0 ---------- */
+:root[data-game=am] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23ffffff' fill-opacity='.16'%3E%3Cg transform='translate(28 32) rotate(-20)'%3E%3Cellipse cx='0' cy='6' rx='8' ry='7'/%3E%3Ccircle cx='-8' cy='-4' r='3.4'/%3E%3Ccircle cx='-2.6' cy='-9' r='3.4'/%3E%3Ccircle cx='3.6' cy='-9' r='3.4'/%3E%3Ccircle cx='9' cy='-4' r='3.4'/%3E%3C/g%3E%3Cg transform='translate(88 92) rotate(18)'%3E%3Cellipse cx='0' cy='6' rx='8' ry='7'/%3E%3Ccircle cx='-8' cy='-4' r='3.4'/%3E%3Ccircle cx='-2.6' cy='-9' r='3.4'/%3E%3Ccircle cx='3.6' cy='-9' r='3.4'/%3E%3Ccircle cx='9' cy='-4' r='3.4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),linear-gradient(var(--bg),var(--bg2));background-size:120px 120px,auto}
+.amtitle{display:flex;flex-direction:column;line-height:.95!important;gap:2px}
+.amtitle .pre{font-size:.5em;color:var(--soft);font-weight:600;letter-spacing:.5px;text-shadow:none}
+.amtitle .big{font-size:1.5em;background:linear-gradient(180deg,#ffd1e6 0%,#ff6fa8 45%,#ff8a3d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #fff;paint-order:stroke fill;filter:drop-shadow(0 4px 0 #e04a86) drop-shadow(0 10px 14px rgb(224 74 134 / .35));transform:rotate(-2deg);transform-origin:left;display:inline-block;width:max-content;animation:titlebob 3s ease-in-out infinite}
+@keyframes titlebob{50%{transform:rotate(-2deg) translateY(-4px)}}
+:root[data-game=am] .amtitle{text-shadow:none!important;color:inherit!important}
+:root[data-game=am] .stat{display:flex;align-items:center;gap:6px;padding:8px 16px 8px 10px;box-shadow:0 4px 0 #ffb3cf}
+:root[data-game=am] .stat i{font-style:normal;font-size:18px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#fff0f7}
+:root[data-game=am] .cta{height:48px;padding:0 24px;font-size:16px;border:3px solid #fff;box-shadow:0 5px 0 #d9477f,0 12px 22px -8px rgb(255 95 158 / .8);transition:transform .15s,box-shadow .15s}
+:root[data-game=am] .cta:hover{transform:translateY(-2px)}
+:root[data-game=am] .cta:active{transform:translateY(3px);box-shadow:0 2px 0 #d9477f}
+:root[data-game=am] .altar{border-width:3px;border-radius:34px}
+.stickers{position:absolute;inset:0;pointer-events:none;z-index:0}
+.stickers span{position:absolute;left:var(--x);top:var(--y);font-size:26px;rotate:var(--r);filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 4px 6px rgb(0 0 0 / .12));animation:stk 4s ease-in-out var(--d,0s) infinite}
+@keyframes stk{50%{transform:translateY(-8px) scale(1.06)}}
+.am-only .atext,.am-only .relic{position:relative;z-index:1}
+/* coleção */
+.amcol{padding-top:22px}
+.colbox{background:linear-gradient(160deg,#fff7fb,#efe6ff);border:3px solid #fff;border-radius:30px;padding:22px 24px;box-shadow:0 8px 0 rgb(255 143 184 / .45),0 26px 50px -30px rgb(60 30 110 / .6)}
+.colhead{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between}
+.colhead h2{margin:0;font-family:Fredoka,Nunito,sans-serif;font-size:24px;color:#f0458a}
+.colhead p{margin:4px 0 0;color:#6a5482;font-size:14px}
+.colhead b,.colhead #col-n{color:#f07800;font-weight:800}
+.rlegend{display:flex;flex-wrap:wrap;gap:6px}
+.rlegend span{font-size:12px;font-weight:800;color:#fff;background:var(--c);padding:3px 10px;border-radius:999px;box-shadow:0 2px 0 rgb(0 0 0 / .15)}
+.colbar{height:12px;border-radius:999px;background:#fff;border:2px solid #ffd1e6;margin:14px 0 16px;overflow:hidden}
+.colbar i{display:block;height:100%;width:0;border-radius:999px;background:repeating-linear-gradient(135deg,#ff8fb8 0 10px,#ff6fa8 10px 20px);transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+.colgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.colgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.colgrid li{position:relative;aspect-ratio:1/1.12;border-radius:20px;background:#fff;border:2px solid #f3dcea;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:6px 4px 8px;box-shadow:0 4px 0 #f3dcea;overflow:hidden}
+.colgrid li svg{width:78%;flex:1;min-height:0}
+.colgrid li b{font-size:12px;color:#33204a;font-weight:800;line-height:1.1;text-align:center}
+.colgrid li small{font-size:10px;font-weight:800;color:var(--rc)}
+.colgrid li.got{border-color:var(--rc);box-shadow:0 4px 0 var(--rc);animation:petin .5s cubic-bezier(.3,1.7,.5,1)}
+.colgrid li.lock svg{filter:brightness(0) opacity(.12)}
+.colgrid li.lock b{color:#b9a8c9}
+.colgrid .qty{position:absolute;top:6px;right:6px;background:#ff6fa8;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px}
+.colgrid .nn{position:absolute;top:6px;left:6px;font-size:10px;font-weight:800;color:#fff;border-radius:999px;padding:1px 6px;background:linear-gradient(90deg,#ff5fd2,#41f0ff)}
+.colgrid li.new{animation:petin .5s cubic-bezier(.3,1.7,.5,1),glowin 1.4s ease-out}
+@keyframes glowin{from{box-shadow:0 0 0 6px #ffd36b,0 0 30px #ffd36b}}
+/* filtros e busca */
+:root[data-game=am] .tools{background:none;border:0;backdrop-filter:none;padding-block:12px}
+:root[data-game=am] .tools>.wrap{background:rgb(255 255 255 / .88);backdrop-filter:blur(12px);border:3px solid #fff;border-radius:26px;padding:10px 12px;box-shadow:0 6px 0 rgb(255 143 184 / .4),0 18px 30px -20px rgb(60 30 110 / .6)}
+:root[data-game=am] .tools input{border-width:2px}
+:root[data-game=am] .chip{border-width:2px;box-shadow:0 3px 0 #e6d6ff;transition:transform .12s}
+:root[data-game=am] .chip:hover{transform:translateY(-2px)}
+:root[data-game=am] .chip[aria-pressed=true]{box-shadow:0 3px 0 #d9477f}
+:root[data-game=am] .tools #count{color:#6a5482}
+/* títulos e passos */
+:root[data-game=am] .sechead svg{display:none}
+:root[data-game=am] .sechead::before{content:"🐾";font-size:22px}
+:root[data-game=am] .sechead h2{font-size:28px}
+:root[data-game=am] .steps li{border:3px solid #fff;border-radius:26px;box-shadow:0 6px 0 var(--sc,#ffb3cf);background:var(--sb,#fde8f3);transition:transform .15s}
+:root[data-game=am] .steps li:hover{transform:translateY(-3px) rotate(-.6deg)}
+:root[data-game=am] .steps li:nth-child(1){--sb:#ffe6f1;--sc:#ff9cc4}
+:root[data-game=am] .steps li:nth-child(2){--sb:#e3f1ff;--sc:#8cc4f6}
+:root[data-game=am] .steps li:nth-child(3){--sb:#fff3d6;--sc:#ffcf6b}
+:root[data-game=am] .steps .num{font-size:0;width:46px;height:46px;background:#fff!important;border:2px solid var(--sc)!important}
+:root[data-game=am] .steps .num::after{font-size:22px}
+:root[data-game=am] .steps li:nth-child(1) .num::after{content:"🔎"}
+:root[data-game=am] .steps li:nth-child(2) .num::after{content:"💬"}
+:root[data-game=am] .steps li:nth-child(3) .num::after{content:"💖"}
+:root[data-game=am] .steps b{color:#33204a}
+:root[data-game=am] .steps p{color:#5a4472}
+/* vazio */
+.amempty{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;align-items:center;background:linear-gradient(160deg,#fff7fb,#e8f3ff);border:3px solid #fff;border-radius:30px;padding:20px 26px;box-shadow:0 8px 0 rgb(140 196 246 / .5),0 26px 50px -30px rgb(60 30 110 / .5)}
+.amempty>svg{width:130px;height:130px}
+.amempty a svg{width:20px;height:20px}
+.amempty h3{margin:0 0 4px;font-family:Fredoka,Nunito,sans-serif;font-size:22px;color:#2f6fd6}
+.amempty p{margin:0 0 12px;color:#5a4472}
+.amempty a{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:var(--wa);color:#fff;font-weight:800;text-decoration:none;border:3px solid #fff;box-shadow:0 4px 0 #23985a}
+.amempty .zz{font-family:Fredoka,sans-serif;font-weight:700;fill:#8cc4f6;animation:zz 2.4s ease-in-out infinite}
+@keyframes zz{50%{opacity:.3;transform:translateY(-4px)}}
+@media(max-width:560px){.amempty{grid-template-columns:1fr;text-align:center;justify-items:center}.stickers span{font-size:20px}.stickers span:first-child,.stickers span:nth-child(2){display:none}.colgrid{grid-template-columns:repeat(3,1fr)}}
+/* escuro */
+:root[data-theme=dark][data-game=am] .colbox,:root[data-theme=dark][data-game=am] .amempty{background:linear-gradient(160deg,#3a2a5e,#262046);border-color:#5a4280}
+:root[data-theme=dark][data-game=am] .colhead p,:root[data-theme=dark][data-game=am] .amempty p{color:#c8b8e6}
+:root[data-theme=dark][data-game=am] .colgrid li{background:#2a2048;border-color:#4e3b78;box-shadow:0 4px 0 #4e3b78}
+:root[data-theme=dark][data-game=am] .colgrid li b{color:#f6ecff}
+:root[data-theme=dark][data-game=am] .colgrid li.lock svg{filter:brightness(0) invert(1) opacity(.12)}
+:root[data-theme=dark][data-game=am] .colbar{background:#2a2048;border-color:#5a4280}
+:root[data-theme=dark][data-game=am] .tools>.wrap{background:rgb(42 32 72 / .9);border-color:#5a4280}
+:root[data-theme=dark][data-game=am] .steps li{--sb:#33264f!important;border-color:#4e3b78}
+:root[data-theme=dark][data-game=am] .steps b{color:#f6ecff}
+:root[data-theme=dark][data-game=am] .steps p{color:#c8b8e6}
+:root[data-theme=dark][data-game=am] .stat i{background:#3d2f5c}
+:root[data-theme=dark][data-game=am] .amempty h3{color:#8cc4f6}
 </style></head><body>
 <div class="snow" aria-hidden="true"></div><div class="xlights" aria-hidden="true"></div>
 <nav class="games" aria-label="Escolha o jogo"><button type="button" data-game="ftf" aria-pressed="true">🔨 Flee the Facility</button><button type="button" data-game="am" aria-pressed="false">🐾 Adopt Me</button><span class="gsep" aria-hidden="true"></span><button type="button" id="themeBtn" class="themebtn" aria-label="Mudar para tema claro" title="Mudar para tema claro">☀️</button></nav>
@@ -934,14 +1023,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-bet
   <div class="wrap altar">
     <div class="atext">
       <div class="name-row"><span class="paw" aria-hidden="true">🐾</span><p class="brand">fleecomunidades · Adopt Me</p></div>
-      <h1>Grupos de Adopt Me</h1>
+      <h1 class="amtitle"><span class="pre">Grupos de</span><span class="big">Adopt Me</span></h1>
       <p class="lede">O cantinho dos grupos de Adopt Me no WhatsApp. Trocas de pets, dicas e amizades: escolha o seu e entre!</p>
       <div class="stats">
-        <div class="stat"><b id="t-am">0</b><span>grupos</span></div>
-        <div class="stat"><b>4</b><span>categorias</span></div>
-        <a class="cta" href="#grid">Ver grupos</a>
+        <div class="stat"><i aria-hidden="true">🏠</i><b id="t-am">0</b><span>grupos</span></div>
+        <div class="stat"><i aria-hidden="true">🐾</i><b id="t-hatch">0</b><span>pets chocados</span></div>
+        <a class="cta" href="#grid">Ver grupos <span aria-hidden="true">→</span></a>
       </div>
     </div>
+    <div class="stickers" aria-hidden="true"><span style="--x:4%;--y:10%;--r:-14deg">🐾</span><span style="--x:46%;--y:6%;--r:10deg;--d:-1.2s">⭐</span><span style="--x:40%;--y:84%;--r:-8deg;--d:-2s">🦴</span><span style="--x:2%;--y:88%;--r:12deg;--d:-.6s">💖</span><span style="--x:94%;--y:8%;--r:16deg;--d:-1.6s">🎀</span></div>
     <div class="relic amart" role="button" tabindex="0" aria-label="Chocar um ovo: clique para ganhar um pet aleatório">
         <svg viewBox="0 0 400 330">
           <g transform="translate(200 160)"><g class="rays" fill="#ffe7f2"><path d="M0 0L-18 -190h36z" transform="rotate(0)"/><path d="M0 0L-18 -190h36z" transform="rotate(30)"/><path d="M0 0L-18 -190h36z" transform="rotate(60)"/><path d="M0 0L-18 -190h36z" transform="rotate(90)"/><path d="M0 0L-18 -190h36z" transform="rotate(120)"/><path d="M0 0L-18 -190h36z" transform="rotate(150)"/><path d="M0 0L-18 -190h36z" transform="rotate(180)"/><path d="M0 0L-18 -190h36z" transform="rotate(210)"/><path d="M0 0L-18 -190h36z" transform="rotate(240)"/><path d="M0 0L-18 -190h36z" transform="rotate(270)"/><path d="M0 0L-18 -190h36z" transform="rotate(300)"/><path d="M0 0L-18 -190h36z" transform="rotate(330)"/></g></g>
@@ -951,11 +1041,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-bet
           <path d="M108 262q92 36 184 0M118 274q82 28 164 0" stroke="#c98d55" stroke-width="2.5" fill="none"/>
           <g transform="translate(200 175)"><g class="egg"><g class="wobble"><path d="M0 -110c54 0 82 76 82 118S46 78 0 78s-82-28-82-70S-54 -110 0 -110z" fill="#fff5fb" stroke="#ffc2dc" stroke-width="5"/><circle cx="-30" cy="-40" r="14" fill="#ff9cc0"/><circle cx="28" cy="-10" r="11" fill="#9b7bff"/><circle cx="-12" cy="30" r="12" fill="#7fd27a"/><circle cx="34" cy="40" r="8" fill="#ffd36b"/><circle cx="6" cy="-70" r="8" fill="#8cc4f6"/><circle cx="-40" cy="10" r="7" fill="#ffd36b"/><path d="M-46 -64c10-22 22-34 34-38" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/></g></g></g>
           <g id="petStage" transform="translate(200 202)"></g><g id="confetti" transform="translate(200 170)"></g>
-          <text id="petName" x="200" y="324" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="21" fill="#f0458a" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Clique no ovo! 🥚</text>
+          <text id="petName" x="200" y="324" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="21" fill="#f0458a" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Toque no ovo! 🥚</text>
           <g fill="#ff7fb0"><path class="hrt" d="M70 120c-2-3.4-7-1.4-5 2.2L70 128l5-5.8c2-3.6-3-5.6-5-2.2z"/><path class="hrt" style="animation-delay:-.6s" d="M330 100c-2-3.4-7-1.4-5 2.2L330 108l5-5.8c2-3.6-3-5.6-5-2.2z"/><path class="hrt" style="animation-delay:-1.2s" d="M310 210c-2-3.4-7-1.4-5 2.2L310 218l5-5.8c2-3.6-3-5.6-5-2.2z"/></g>
           <g fill="#ffd36b"><path class="tw" d="M90 60l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path class="tw t2" d="M320 50l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/><path class="tw t3" d="M80 220l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#9b7bff"/></g>
         </svg>
       </div>
+  </div>
+</section>
+<section class="pad am-only amcol" aria-labelledby="col-t">
+  <div class="wrap colbox">
+    <div class="colhead">
+      <div><h2 id="col-t">Sua coleção de pets</h2><p>Choque ovos lá em cima e complete o álbum! <span id="col-n">0</span> de <span id="col-total">12</span> descobertos.</p></div>
+      <div class="rlegend" aria-label="Raridades"><span style="--c:#7d8aa3">Comum</span><span style="--c:#3aa76d">Incomum</span><span style="--c:#2f86e0">Raro</span><span style="--c:#9b4dff">Ultra Raro</span><span style="--c:#ff8a00">Lendário</span></div>
+    </div>
+    <div class="colbar" aria-hidden="true"><i id="col-bar"></i></div>
+    <ul class="colgrid" id="colgrid"></ul>
   </div>
 </section>
 
@@ -1008,7 +1108,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const okLink=u=>/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]{10,}/.test(String(u||''));
 const tm=(()=>{let t;return m=>{const el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(t);t=setTimeout(()=>el.classList.remove('on'),2200);};})();
 
-function buildChips(){filter='Todos';$('chips').innerHTML=['Todos',...CATSBY[game]].map(c=>`<button class="chip" type="button" data-f="${c}" aria-pressed="${c==='Todos'}">${c}</button>`).join('');}
+function buildChips(){filter='Todos';const EM={Todos:'✨',Trocas:'🔁',Vendas:'💰',Comunidade:'💬',Eventos:'🎉'};$('chips').innerHTML=['Todos',...CATSBY[game]].map(c=>`<button class="chip" type="button" data-f="${c}" aria-pressed="${c==='Todos'}">${game==='am'?`<span aria-hidden="true">${EM[c]||''}</span> `:''}${c}</button>`).join('');}
 function setGame(gm,first){
   game=gm;document.documentElement.dataset.game=gm;
   document.querySelectorAll('.games button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.game===gm)));
@@ -1098,6 +1198,17 @@ const ANJO='<svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" aria
     if(p.horns) head+=`<path d="M-24 -46l-10-26 20 16zM24 -46l10-26-20 16z" fill="${p.horns}"/>`;
     return `<ellipse cx="0" cy="64" rx="44" ry="8" fill="#000" opacity=".12"/><g class="petbob">${back}${body}${head}${front}</g>`;
   }
+  let col={};try{col=JSON.parse(localStorage.getItem('am-pets')||'{}')||{}}catch(e){}
+  const grid=document.getElementById('colgrid');
+  function showCol(fresh){
+    if(!grid)return;let n=0,tot=0;
+    grid.innerHTML=PETS.map((p,i)=>{const c=col[p.n];if(c){n++;tot+=c.q;}return `<li class="${c?'got':'lock'}${fresh===i?' new':''}" style="--rc:${RC[p.r]}">${c&&c.q>1?`<span class="qty">x${c.q}</span>`:''}${c&&c.neon?'<span class="nn">NEON</span>':''}<svg viewBox="-80 -110 160 180" aria-hidden="true">${draw(p)}</svg><b>${c?p.n:'???'}</b><small>${p.r}</small></li>`}).join('');
+    document.getElementById('col-n').textContent=n;document.getElementById('col-total').textContent=PETS.length;
+    document.getElementById('col-bar').style.width=(n/PETS.length*100)+'%';
+    const th=document.getElementById('t-hatch');if(th)th.textContent=tot;
+  }
+  window.amEmpty=()=>`<div class="amempty"><svg viewBox="-80 -110 170 180" aria-hidden="true">${draw(PETS[1]).replace(/<circle cx="(-15|15)" cy="-14" r="6.5" fill="#2a1a3a"\/><circle cx="(-13|17)" cy="-16.5" r="2.4" fill="#fff"\/>/g,(m,x)=>`<path d="M${+x-6} -14q6 5 12 0" stroke="#2a1a3a" stroke-width="3" fill="none" stroke-linecap="round"/>`)}<text class="zz" x="48" y="-70" font-size="26">z</text><text class="zz" x="64" y="-90" font-size="18" style="animation-delay:-.8s">z</text></svg><div><h3>Ainda não tem grupos por aqui</h3><p>Os grupos de Adopt Me estão chegando! Tem um grupo de trocas, vendas ou amizades e quer ele aqui?</p><a href="https://chat.whatsapp.com/Lropf4ZU92oFpeALog0wVi" target="_blank" rel="noopener noreferrer">${WA}Quero meu grupo aqui</a></div></div>`;
+  showCol();
   let last=-1,busy=false;
   function hatch(){
     if(busy)return;busy=true;
@@ -1112,6 +1223,7 @@ const ANJO='<svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" aria
       stage.innerHTML=`<g class="newpet${neon?' neon':''}" style="--nc:${nc}">${draw(p)}</g>`;
       label.innerHTML=`${neon?'Neon ':''}${p.n} <tspan font-size="15" fill="${RC[p.r]}">· ${p.r}</tspan>`;
       label.classList.remove('pop');void label.getBBox();label.classList.add('pop');
+      const e=col[p.n]||{q:0,neon:false};e.q++;if(neon)e.neon=true;col[p.n]=e;try{localStorage.setItem('am-pets',JSON.stringify(col))}catch(x){}showCol(k);
       box.setAttribute('aria-label',`Você chocou: ${neon?'Neon ':''}${p.n}, ${p.r}. Clique para chocar outro ovo.`);
       setTimeout(()=>{busy=false},500);
     },900);
@@ -1169,7 +1281,7 @@ function render(){
   $('t-all').textContent=groups.filter(g=>gameOf(g)==='ftf').length;$('t-am').textContent=groups.filter(g=>gameOf(g)==='am').length;
   if(!loaded)return;
   const v=visible();
-  $('grid').innerHTML=v.length?v.map(card).join(''):`<div class="msg">${mine.length?'Nenhum grupo encontrado.':game==='am'?'Ainda não há grupos de Adopt Me por aqui. Quer o seu? Fale com a Lucky Store!':'Ainda não há grupos.'}</div>`;
+  $('grid').innerHTML=v.length?v.map(card).join(''):(game==='am'&&!mine.length&&window.amEmpty)?window.amEmpty():`<div class="msg">${mine.length?'Nenhum grupo encontrado.':'Ainda não há grupos.'}</div>`;
   $('count').textContent=v.length+' de '+mine.length;
 }
 $('q').addEventListener('input',e=>{query=e.target.value;render();});
