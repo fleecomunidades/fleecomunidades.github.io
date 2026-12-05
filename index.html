@@ -651,8 +651,65 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-bet
 :root[data-theme=dark][data-game=am] .reward b{color:#f6ecff}
 :root[data-theme=dark][data-game=am] .reward p{color:#cbb8e6}
 @media(prefers-reduced-motion:reduce){.petbob .floaty,.petbob .flick,.petbob .fan,.petbob .glow,.petbob .wag,.petbob .tw,.sframe::before,.rwcard::before,.reward.on .remb,.rwcard .remb{animation:none}}
+
+/* neon brilha, mega muda de cor */
+svg.vneon{animation:vneon 1.5s ease-in-out infinite alternate}
+@keyframes vneon{from{filter:drop-shadow(0 0 2px var(--nc)) drop-shadow(0 0 6px var(--nc)) brightness(1.02)}to{filter:drop-shadow(0 0 5px var(--nc)) drop-shadow(0 0 16px var(--nc)) brightness(1.14)}}
+svg.vmega{animation:vmega 2.6s linear infinite}
+svg.vmega .petbob{filter:url(#megaTint)}
+.mflood{animation:mflood 2.6s linear infinite}
+@keyframes mflood{0%,100%{flood-color:#ff8fd6}25%{flood-color:#ffe066}50%{flood-color:#7fe8ff}75%{flood-color:#9dff8a}}
+@keyframes vmega{0%{filter:hue-rotate(0deg) saturate(1.3) drop-shadow(0 0 4px #ff5fd2) drop-shadow(0 0 12px #ff5fd2)}25%{filter:hue-rotate(90deg) saturate(1.3) drop-shadow(0 0 4px #ffe14a) drop-shadow(0 0 12px #ffe14a)}50%{filter:hue-rotate(180deg) saturate(1.3) drop-shadow(0 0 4px #41f0ff) drop-shadow(0 0 12px #41f0ff)}75%{filter:hue-rotate(270deg) saturate(1.3) drop-shadow(0 0 4px #7dff6a) drop-shadow(0 0 12px #7dff6a)}100%{filter:hue-rotate(360deg) saturate(1.3) drop-shadow(0 0 4px #ff5fd2) drop-shadow(0 0 12px #ff5fd2)}}
+.colgrid .nn.mg{background:linear-gradient(90deg,#ff5fd2,#ffe14a,#41f0ff,#b07bff);background-size:300% 100%;animation:frmv 3s linear infinite}
+.colgrid li.got{cursor:pointer;transition:transform .15s}
+.colgrid li.got:hover,.colgrid li.got:focus-visible{transform:translateY(-3px)}
+.colgrid .qty.fz{background:linear-gradient(135deg,#ffb800,#ff6fa8);animation:fzp 1s ease-in-out infinite}
+@keyframes fzp{50%{transform:scale(1.12)}}
+.fusetip{margin:-4px 0 14px;font-size:13.5px;color:#6b5a80}
+.fusetip b{color:#9b4dff}
+.pcard{max-width:420px;padding-top:20px}
+.pcard::before{top:0}
+.pmx{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:#5a3d8a;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #e2d2f5}
+.pmart{position:relative;width:220px;margin:0 auto}
+.pmart svg{width:100%;display:block;overflow:visible}
+.pmart svg.fusing{animation:fusing .75s ease-in both}
+@keyframes fusing{0%{transform:scale(1)}20%{transform:scale(1.05) rotate(-6deg)}40%{transform:scale(1.05) rotate(6deg)}60%{transform:scale(1.08) rotate(-6deg)}100%{transform:scale(.2);filter:brightness(3) blur(2px);opacity:0}}
+.pmart svg.vneon.fused{animation:petin .6s cubic-bezier(.3,1.7,.5,1),vneon 1.5s .6s ease-in-out infinite alternate}
+.pmart svg.vmega.fused{animation:petin .6s cubic-bezier(.3,1.7,.5,1),vmega 2.6s .6s linear infinite}
+.pmfx{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center}
+.pmfx i{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;animation:fxb .9s ease-out forwards}
+@keyframes fxb{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.fxt{position:absolute;top:6px;font-size:28px;font-weight:900;color:#fff;-webkit-text-stroke:2px #9b4dff;paint-order:stroke;animation:fxt 1.6s ease-out forwards;letter-spacing:.04em}
+.fxt.mega{-webkit-text-stroke-color:#e0218a}
+@keyframes fxt{0%{transform:scale(.3);opacity:0}25%{transform:scale(1.15);opacity:1}70%{opacity:1}100%{transform:translateY(-20px);opacity:0}}
+.pmr{display:inline-block;margin:4px 0 10px;padding:2px 12px;border-radius:999px;color:#fff;font-size:12px;font-weight:900}
+.pmtabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.pmtabs button{border:2px solid #e2d2f5;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:800;color:#5a3d8a;cursor:pointer}
+.pmtabs button b{color:#9b4dff}
+.pmtabs button[aria-pressed=true]{border-color:#9b4dff;background:#f1e9ff}
+.pmtabs button.t-mega[aria-pressed=true]{border-color:#e0218a;background:linear-gradient(90deg,#ffe3f3,#fff6d6,#e0fbff)}
+.pmtabs button:disabled{opacity:.4;cursor:not-allowed}
+.fuse{display:grid;gap:10px;text-align:left}
+.frow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:#fff;border:2px solid #efe3fa}
+.frow.ready{border-color:#ffd36b;box-shadow:0 0 0 3px rgb(255 211 107 / .35)}
+.frow .fl{flex:1;min-width:0}
+.frow .fl b{display:block;font-size:14px;color:#33204a}
+.frow small{font-size:12px;color:#8a78a0}
+.fbar{display:block;height:8px;margin:5px 0 3px;border-radius:999px;background:#f1e9ff;overflow:hidden}
+.fbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#9b4dff,#ff5fd2)}
+.frow button{border:0;border-radius:999px;padding:10px 14px;font:inherit;font-weight:900;font-size:13px;color:#fff;background:linear-gradient(135deg,#9b4dff,#ff5fd2);box-shadow:0 3px 0 #6b3fb8;cursor:pointer;white-space:nowrap}
+.frow button[data-f=mega]{background:linear-gradient(135deg,#ff5fd2,#ffb800 50%,#41c8ff)}
+.frow button:disabled{background:#d9cfe6;box-shadow:0 3px 0 #c3b6d4;cursor:not-allowed}
+:root[data-theme=dark][data-game=am] .fusetip{color:#cbb8e6}
+:root[data-theme=dark] .pcard{background:linear-gradient(160deg,#3a2a5e,#262046);border-color:#5a4280}
+:root[data-theme=dark] .pcard h3,:root[data-theme=dark] .frow .fl b{color:#f6ecff}
+:root[data-theme=dark] .frow,:root[data-theme=dark] .pmtabs button,:root[data-theme=dark] .pmx{background:#2a2048;border-color:#4e3b78;color:#f6ecff}
+:root[data-theme=dark] .pmtabs button[aria-pressed=true]{background:#4a2f7a;border-color:#b07bff}
+@media(prefers-reduced-motion:reduce){svg.vneon{animation:none;filter:drop-shadow(0 0 6px var(--nc))}svg.vmega{animation-duration:12s}}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="megaTint" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feFlood class="mflood" flood-color="#ff9ce0" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="t"/><feBlend in="SourceGraphic" in2="t" mode="multiply"/></filter></svg>
 <div class="sframe" aria-hidden="true"><i>🐾</i><i>⭐</i><i>⭐</i><i>🐾</i><b>🏅 MESTRE DOS PETS</b></div>
+<div class="rwmodal pmodal" id="pmodal" hidden><div class="rwcard pcard" role="dialog" aria-modal="true" aria-labelledby="pm-t"><button type="button" class="pmx" id="pmClose" aria-label="Fechar">✕</button><div class="pmart"><svg id="pmSvg" viewBox="-96 -112 192 196" aria-hidden="true"></svg><div class="pmfx" id="pmFx" aria-live="polite"></div></div><h3 id="pm-t"></h3><span class="pmr" id="pm-r"></span><div class="pmtabs" id="pmTabs"></div><div class="fuse" id="pmFuse"></div></div></div>
 <div class="rwmodal" id="rwmodal" hidden><div class="rwcard" role="dialog" aria-modal="true" aria-labelledby="rwm-t"><div class="remb" data-emb></div><h3 id="rwm-t">Parabéns, Mestre dos Pets!</h3><p>Você chocou todos os pets e completou o álbum! Ganhou o <strong>emblema Mestre dos Pets</strong> e uma <strong>moldura exclusiva</strong> para usar no site.</p><div class="fprev" aria-hidden="true"><span>sua moldura</span></div><div class="rwbtns"><button type="button" id="rwUse"><svg class="fico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#fff"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#ffd36b" stroke-width="3.4"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#ff6fa8" stroke-width="3.4" stroke-dasharray="6 6"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#7fd4ff" stroke-width="3.4" stroke-dasharray="6 18" stroke-dashoffset="-12"/><g fill="#9b4dff"><ellipse cx="16" cy="18.6" rx="3.6" ry="3"/><circle cx="12" cy="14.6" r="1.6"/><circle cx="14.6" cy="12.4" r="1.6"/><circle cx="17.4" cy="12.4" r="1.6"/><circle cx="20" cy="14.6" r="1.6"/></g></svg>Usar moldura</button><button type="button" id="rwClose" class="ghost">Agora não</button></div></div></div>
 <div class="snow" aria-hidden="true"></div><div class="xlights" aria-hidden="true"></div>
 <nav class="games" aria-label="Escolha o jogo"><button type="button" data-game="ftf" aria-pressed="true">🔨 Flee the Facility</button><button type="button" data-game="am" aria-pressed="false">🐾 Adopt Me</button><button type="button" class="navbadge" id="navBadge" hidden data-emb aria-pressed="false" aria-label="Emblema Mestre dos Pets: ligar ou desligar a moldura" title="Mestre dos Pets · ligar/desligar moldura"></button><span class="gsep" aria-hidden="true"></span><button type="button" id="themeBtn" class="themebtn" aria-label="Mudar para tema claro" title="Mudar para tema claro">☀️</button></nav>
@@ -1124,6 +1181,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-bet
       <div class="rlegend" aria-label="Raridades"><span style="--c:#7d8aa3">Comum <small>45%</small></span><span style="--c:#3aa76d">Incomum <small>27%</small></span><span style="--c:#2f86e0">Raro <small>14%</small></span><span style="--c:#9b4dff">Ultra Raro <small>8,5%</small></span><span style="--c:#ff8a00">Lendário <small>4,5%</small></span><span class="mit" style="--c:#e0218a">Mítico <small>1%</small></span></div>
     </div>
     <div class="colbar" aria-hidden="true"><i id="col-bar"></i></div>
+    <p class="fusetip">💡 Clique num pet para ver e fundir: <b>4 iguais = 1 Neon ✨</b> · <b>4 Neons = 1 Mega 🌈</b></p>
     <ul class="colgrid" id="colgrid"></ul>
     <div class="reward" id="reward"><div class="remb" data-emb></div><div class="rtxt"><b id="rw-t">🎁 Recompensa secreta</b><p id="rw-p">Complete os 18 pets para ganhar o emblema <strong>Mestre dos Pets</strong> e uma moldura exclusiva para usar no site!</p></div><button type="button" id="frameBtn" hidden><svg class="fico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#fff"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#ffd36b" stroke-width="3.4"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#ff6fa8" stroke-width="3.4" stroke-dasharray="6 6"/><rect x="6.5" y="6.5" width="19" height="19" rx="5" fill="none" stroke="#7fd4ff" stroke-width="3.4" stroke-dasharray="6 18" stroke-dashoffset="-12"/><g fill="#9b4dff"><ellipse cx="16" cy="18.6" rx="3.6" ry="3"/><circle cx="12" cy="14.6" r="1.6"/><circle cx="14.6" cy="12.4" r="1.6"/><circle cx="17.4" cy="12.4" r="1.6"/><circle cx="20" cy="14.6" r="1.6"/></g></svg>Usar moldura</button></div>
   </div>
@@ -1526,11 +1584,19 @@ const ANJO='<svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" aria
   const pick=()=>{const n={};PETS.forEach(p=>n[p.r]=(n[p.r]||0)+1);let x=Math.random()*100;for(let i=0;i<PETS.length;i++){x-=ODDS[PETS[i].r]/n[PETS[i].r];if(x<0)return i;}return 0;};
   const draw=(p,o={})=>`<ellipse cx="0" cy="64" rx="46" ry="8" fill="#000" opacity=".13"/><g class="petbob">${ART[p.f](o)}</g>`;
   const RC={'Comum':'#7d8aa3','Incomum':'#3aa76d','Raro':'#2f86e0','Ultra Raro':'#9b4dff','Lendário':'#ff8a00','Mítico':'#e0218a'};
+  /* coleção: q = normais, n = neons, m = megas, h = total chocado (4 normais = 1 neon, 4 neons = 1 mega) */
   let col={};try{col=JSON.parse(localStorage.getItem('am-pets')||'{}')||{}}catch(e){}
+  for(const k in col){const c=col[k]||{};if(c.h===undefined){const nn=c.neon?1:0;col[k]={q:Math.max((c.q||0)-nn,0),n:nn,m:0,h:c.q||1};}}
+  const save=()=>{try{localStorage.setItem('am-pets',JSON.stringify(col))}catch(x){}};
+  const NC=['#41f0ff','#ff5fd2','#7dff6a','#ffe14a','#b07bff','#ff8a3d'];
+  const best=c=>c.m?'mega':c.n?'neon':'normal';
+  const vcls=v=>v==='mega'?'vmega':v==='neon'?'vneon':'';
   const grid=document.getElementById('colgrid');
   function showCol(fresh){
     if(!grid)return;let n=0,tot=0;
-    grid.innerHTML=PETS.map((p,i)=>{const c=col[p.n];if(c){n++;tot+=c.q;}return `<li class="${c?'got':'lock'}${fresh===i?' new':''}" style="--rc:${RC[p.r]}">${c&&c.q>1?`<span class="qty">x${c.q}</span>`:''}${c&&c.neon?'<span class="nn">NEON</span>':''}<svg viewBox="-96 -112 192 196" aria-hidden="true">${draw(p)}</svg><b>${c?p.n:'???'}</b><small>${p.r}</small></li>`}).join('');
+    grid.innerHTML=PETS.map((p,i)=>{const c=col[p.n];if(!c)return `<li class="lock" style="--rc:${RC[p.r]}"><svg viewBox="-96 -112 192 196" aria-hidden="true">${draw(p)}</svg><b>???</b><small>${p.r}</small></li>`;
+      n++;tot+=c.h;const all=c.q+c.n+c.m,fz=c.q>=4||c.n>=4,b=best(c);
+      return `<li class="got${fresh===i?' new':''}" style="--rc:${RC[p.r]}" tabindex="0" role="button" data-i="${i}" aria-label="${p.n}: ${c.q} normal, ${c.n} neon, ${c.m} mega. Abrir para ver e fundir">${fz?`<span class="qty fz">⚡ x${all}</span>`:all>1?`<span class="qty">x${all}</span>`:''}${b==='mega'?'<span class="nn mg">MEGA</span>':b==='neon'?'<span class="nn">NEON</span>':''}<svg class="${vcls(b)}" style="--nc:${NC[i%6]}" viewBox="-96 -112 192 196" aria-hidden="true">${draw(p)}</svg><b>${p.n}</b><small>${p.r}</small></li>`}).join('');
     document.getElementById('col-n').textContent=n;document.getElementById('col-total').textContent=PETS.length;
     document.getElementById('col-bar').style.width=(n/PETS.length*100)+'%';
     const th=document.getElementById('t-hatch');if(th)th.textContent=tot;
@@ -1574,18 +1640,48 @@ const ANJO='<svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" aria
     setTimeout(()=>{
       egg.classList.remove('shake');egg.classList.add('gone');
       let k;do{k=pick()}while(k===last);last=k;
-      const p=PETS[k],neon=Math.random()<.2,nc=['#ff5fd2','#41f0ff','#7dff6a','#ffe14a'][Math.floor(Math.random()*4)];
+      const p=PETS[k];
       conf.innerHTML=Array.from({length:16},(_,i)=>{const a=i/16*Math.PI*2,d=90+Math.random()*60;return `<circle class="conf" r="${3+Math.random()*4}" fill="${['#ff8fb8','#ffd36b','#9b7bff','#7fd4ff','#7fd27a','#fff'][i%6]}" style="--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px"/>`}).join('')
         +`<path class="conf" d="M-20 -6l-14 -10 4 18z" fill="#fff5fb" stroke="#ffc2dc" stroke-width="2" style="--dx:-90px;--dy:-60px"/><path class="conf" d="M20 -6l14 -10 -4 18z" fill="#fff5fb" stroke="#ffc2dc" stroke-width="2" style="--dx:90px;--dy:-60px"/>`;
-      stage.innerHTML=`<g class="newpet${neon?' neon':''}" style="--nc:${nc}">${draw(p)}</g>`;
-      label.innerHTML=`${neon?'Neon ':''}${p.n} <tspan font-size="15" fill="${RC[p.r]}">· ${p.r}</tspan>`;
+      stage.innerHTML=`<g class="newpet">${draw(p)}</g>`;
+      label.innerHTML=`${p.n} <tspan font-size="15" fill="${RC[p.r]}">· ${p.r}</tspan>`;
       label.classList.remove('pop');void label.getBBox();label.classList.add('pop');
-      const e=col[p.n]||{q:0,neon:false};e.q++;if(neon)e.neon=true;col[p.n]=e;try{localStorage.setItem('am-pets',JSON.stringify(col))}catch(x){}showCol(k);
-      box.setAttribute('aria-label',`Você chocou: ${neon?'Neon ':''}${p.n}, ${p.r}. Clique para chocar outro ovo.`);
+      const e=col[p.n]||{q:0,n:0,m:0,h:0};e.q++;e.h++;col[p.n]=e;save();showCol(k);
+      box.setAttribute('aria-label',`Você chocou: ${p.n}, ${p.r}. Clique para chocar outro ovo.`);
       setTimeout(()=>{busy=false},500);
     },900);
   }
   box.addEventListener('click',hatch);
+  const pmd=document.getElementById('pmodal'),pSvg=document.getElementById('pmSvg'),pFx=document.getElementById('pmFx');
+  let cur=-1,view='normal',pback=null,fusing=false;
+  const VN={normal:'Normal',neon:'Neon',mega:'Mega'};
+  function pm(){
+    const p=PETS[cur],c=col[p.n];
+    document.getElementById('pm-t').textContent=(view==='normal'?'':VN[view]+' ')+p.n;
+    const r=document.getElementById('pm-r');r.textContent=p.r;r.style.background=RC[p.r];
+    pSvg.setAttribute('class',vcls(view));pSvg.style.setProperty('--nc',NC[cur%6]);pSvg.innerHTML=draw(p);
+    const cnt={normal:c.q,neon:c.n,mega:c.m},ic={normal:'🐾',neon:'✨',mega:'🌈'};
+    document.getElementById('pmTabs').innerHTML=['normal','neon','mega'].map(v=>`<button type="button" class="t-${v}" data-v="${v}" aria-pressed="${view===v}" ${cnt[v]?'':'disabled'}>${ic[v]} ${VN[v]} <b>x${cnt[v]}</b></button>`).join('');
+    const row=(have,from,to,f,ico)=>`<div class="frow${have>=4?' ready':''}"><div class="fl"><b>4 ${from} → 1 ${to}</b><span class="fbar"><i style="width:${Math.min(have,4)*25}%"></i></span><small>${have>=4?'Pronto para fundir!':`Você tem ${have}/4${f==='neon'?' · choque mais '+(4-have):''}`}</small></div><button type="button" data-f="${f}" ${have>=4?'':'disabled'}>${ico} Fazer ${to}</button></div>`;
+    document.getElementById('pmFuse').innerHTML=row(c.q,'Normais','Neon','neon','✨')+row(c.n,'Neons','Mega','mega','🌈');
+  }
+  function openPet(i){cur=i;const c=col[PETS[i].n];if(!c)return;view=best(c);pback=document.activeElement;pFx.innerHTML='';pm();pmd.hidden=false;document.getElementById('pmClose').focus();}
+  const closeP=()=>{pmd.hidden=true;if(pback)pback.focus();};
+  function fuse(f){
+    if(fusing)return;const p=PETS[cur],c=col[p.n];
+    if(f==='neon'&&c.q>=4){c.q-=4;c.n++;}else if(f==='mega'&&c.n>=4){c.n-=4;c.m++;}else return;
+    save();fusing=true;pSvg.classList.add('fusing');pFx.innerHTML='';
+    setTimeout(()=>{view=f;pm();pSvg.classList.add('fused');
+      pFx.innerHTML=`<span class="fxt ${f}">${f==='mega'?'🌈 MEGA!':'✨ NEON!'}</span>`+Array.from({length:14},(_,j)=>{const a=j/14*Math.PI*2;return `<i style="--dx:${Math.cos(a)*120}px;--dy:${Math.sin(a)*120}px;background:${['#ff5fd2','#41f0ff','#7dff6a','#ffe14a','#b07bff'][j%5]}"></i>`}).join('');
+      showCol();fusing=false;},750);
+  }
+  if(grid){
+    grid.addEventListener('click',e=>{const li=e.target.closest('li.got');if(li)openPet(+li.dataset.i);});
+    grid.addEventListener('keydown',e=>{const li=e.target.closest('li.got');if(li&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPet(+li.dataset.i);}});
+  }
+  pmd.addEventListener('click',e=>{if(e.target===pmd)return closeP();const t=e.target.closest('[data-v]');if(t&&!t.disabled){view=t.dataset.v;pFx.innerHTML='';pm();}const f=e.target.closest('[data-f]');if(f&&!f.disabled)fuse(f.dataset.f);});
+  document.getElementById('pmClose').addEventListener('click',closeP);
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!pmd.hidden)closeP();});
   const b1=document.getElementById('egg1'),b5=document.getElementById('egg5');
   const seen=()=>{const r=box.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)box.scrollIntoView({block:'center',behavior:'smooth'});};
   function multi(n){
