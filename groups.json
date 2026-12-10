@@ -1,5 +1,14 @@
 [
   {
+    "name": "Lice Store",
+    "link": "https://chat.whatsapp.com/BdzjtKn31x9CDSDFAZX6dl?s=cl&p=a&iam=2",
+    "cat": "Vendas",
+    "desc": "Grupo Lice Store: itens de Flee the Facility, novidades e conversas no grupo.",
+    "at": "2026-12-10",
+    "img": "lice.webp",
+    "theme": "flor"
+  },
+  {
     "name": "Odette Center",
     "link": "https://chat.whatsapp.com/B8VIpNfnDDJIfGGRYhmk0V?s=cl&p=a&iam=2",
     "cat": "Vendas",
@@ -79,6 +88,7 @@
   },
   {
     "name": "Celestial Store x Lucky Store",
+    "link": "https://chat.whatsapp.com/GfzudR42dWx1EQRWy0IzgC?s=sw&p=a&iam=2",
     "cat": [
       "Vendas",
       "Comunidade"
@@ -87,7 +97,6 @@
     "at": "2026-12-03",
     "img": "celestial.webp",
     "theme": "natal",
-    "owner": "Rafa",
-    "maint": true
+    "owner": "Rafa"
   }
 ]
